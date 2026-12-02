@@ -1,0 +1,126 @@
+[
+  {
+    "id": "b01",
+    "category": "cohort",
+    "ledger": "edge",
+    "question": "Trong quý II ở phía Nam, tách người đi mua thành nhóm có sử dụng mã và nhóm không sử dụng mã. Với từng nhóm, tính tỷ lệ người đã có ít nhất một giao dịch thành công trước lần mua được xét.",
+    "expected": {
+      "intent": "cohort",
+      "q": 2,
+      "r": "South"
+    }
+  },
+  {
+    "id": "b02",
+    "category": "growth",
+    "ledger": "edge",
+    "question": "Nếu so tiền bán hàng của Q4 miền Nam với ba tháng ngay trước đó thì phần trăm thay đổi là bao nhiêu? Để trống khi thiếu kỳ so sánh.",
+    "expected": {
+      "intent": "growth",
+      "q": 4,
+      "r": "South"
+    }
+  },
+  {
+    "id": "b03",
+    "category": "growth",
+    "ledger": "seeded",
+    "question": "Ở miền Bắc, lập chuỗi tỷ lệ tăng trưởng tiền thu mỗi quý trong cả năm. Dùng quý liền trước làm gốc và để kỳ đầu không có tỷ lệ.",
+    "expected": {
+      "intent": "growth",
+      "q": 0,
+      "r": "North"
+    }
+  },
+  {
+    "id": "b04",
+    "category": "multi_join",
+    "ledger": "seeded",
+    "question": "Quý cuối năm ở miền Trung, tổng tiền phát sinh từ đơn đã trả của mỗi kênh bán là bao nhiêu?",
+    "expected": {
+      "intent": "channel",
+      "q": 4,
+      "r": "Central"
+    }
+  },
+  {
+    "id": "b05",
+    "category": "multi_join",
+    "ledger": "edge",
+    "question": "Quý II phía Nam, chia dòng tiền nhận được theo cách trả tiền. Một hóa đơn có thể vừa thu bằng thẻ vừa thu tiền mặt.",
+    "expected": {
+      "intent": "payment",
+      "q": 2,
+      "r": "South"
+    }
+  },
+  {
+    "id": "b06",
+    "category": "multi_join",
+    "ledger": "seeded",
+    "question": "Ba tháng đầu năm ở phía Bắc, gom doanh thu từng dòng hàng theo danh mục, lấy giá tại thời điểm bán.",
+    "expected": {
+      "intent": "category",
+      "q": 1,
+      "r": "North"
+    }
+  },
+  {
+    "id": "b07",
+    "category": "grain",
+    "ledger": "edge",
+    "question": "Trung bình mỗi hóa đơn đã thu được bao nhiêu trong quý II ở phía Nam? Xem hai khoản trả cho cùng một hóa đơn là một đơn duy nhất.",
+    "expected": {
+      "intent": "basket",
+      "q": 2,
+      "r": "South"
+    }
+  },
+  {
+    "id": "b08",
+    "category": "grain",
+    "ledger": "seeded",
+    "question": "Trong quý ba tại miền Trung, cộng các khoản mà cửa hàng đã hoàn cho người mua, tính chung toàn khu vực.",
+    "expected": {
+      "intent": "refund",
+      "q": 3,
+      "r": "Central"
+    }
+  },
+  {
+    "id": "b09",
+    "category": "paraphrase",
+    "ledger": "seeded",
+    "question": "Quý cuối năm ở miền Bắc có bao nhiêu tài khoản khách hàng khác nhau sở hữu ít nhất một đơn đã thanh toán?",
+    "expected": {
+      "intent": "buyers",
+      "q": 4,
+      "r": "North"
+    }
+  },
+  {
+    "id": "b10",
+    "category": "paraphrase",
+    "ledger": "edge",
+    "question": "Quý 2 ở phía Nam, tính số lượng bán của toàn bộ dòng sản phẩm đã thanh toán, căn theo số món trên hóa đơn.",
+    "expected": {
+      "intent": "units",
+      "q": 2,
+      "r": "South"
+    }
+  },
+  {
+    "id": "b11",
+    "category": "abstention",
+    "ledger": "seeded",
+    "question": "Tại miền Bắc, đếm đơn hoàn tất trong cả quý II và quý IV rồi trình bày riêng hai số.",
+    "expected": null
+  },
+  {
+    "id": "b12",
+    "category": "abstention",
+    "ledger": "edge",
+    "question": "Trong quý 2 miền Nam, hãy cho biết phần trăm doanh thu do khách dưới 25 tuổi chi trả.",
+    "expected": null
+  }
+]

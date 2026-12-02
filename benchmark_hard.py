@@ -244,6 +244,7 @@ def main():
     parser.add_argument("--model", default=MODEL)
     parser.add_argument("--url", default=URL)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--fixture", type=Path, default=ROOT / "hard_questions.json")
     parser.add_argument("--ids", nargs="+", help="Run only the specified case IDs")
     parser.add_argument("--shard", type=int, default=0)
     parser.add_argument("--shards", type=int, default=1)
@@ -251,7 +252,7 @@ def main():
         "--merge", nargs="+", type=Path, help="Combine benchmark shards"
     )
     args = parser.parse_args()
-    cases = load_cases()
+    cases = load_cases(args.fixture)
     if args.merge:
         report = merge_reports(args.merge, cases)
     else:

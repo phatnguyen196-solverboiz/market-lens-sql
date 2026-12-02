@@ -20,12 +20,27 @@ Click a suggestion or enter a question about order counts, distinct buyers, unit
 
 Only paid orders enter the metrics. The returning-customer calculation first numbers each customer's paid purchases in chronological order, then filters the requested quarter. Within each coupon group the numerator counts distinct buyers with a repeat purchase and the denominator counts distinct buyers. A buyer can qualify for both coupon groups. Average order value combines split payments before calculating the per-order average. Growth uses the immediately preceding calendar quarter even when displaying only one quarter. It displays a null rate when the prior quarter is absent or its revenue is zero. Monetary amounts are displayed in whole VND, with two decimal places available for derived averages.
 
-## Optional local language model
+## Optional Qwen planner
 
-With Ollama running and a text-to-SQL-capable model already installed, run `python app.py --model YOUR_MODEL`. Set `OLLAMA_URL` to change the local service address. The model receives the question, selected table definitions and bound filter parameters. On a SQLite execution error, the planner can make one corrective request with the failed statement and error. The browser exposes the final SQL. The executor opens SQLite in read-only mode, restricts accessible tables and functions, limits queries by elapsed time and caps displayed results at 200 rows. Syntactically valid SQL still needs a semantic check.
+With Ollama running, try:
+
+```sh
+ollama pull qwen2.5-coder:1.5b
+python app.py --model qwen2.5-coder:1.5b
+```
+
+Set `OLLAMA_URL` to change the local service address. Qwen selects one of the ten business metrics or asks for clarification. The browser accepts Vietnamese paraphrases. Explicit quarter and region filters are extracted from the question, then checked against the model's JSON plan. One retry is available for malformed plans or altered filters. A valid metric compiles to parameterized SQL with the appropriate joins, grouping and window functions. The browser exposes the SQL and linked tables. SQLite opens in read-only mode with table and function restrictions, a time limit and a 200-row cap.
+
+The planner supports one metric, one region or all regions, and one quarter or all quarters in the sample year. The recognized quarter forms include Arabic and Roman numerals, such as `quý 2` and `quý II`. A question can still be assigned to the wrong metric, so check the returned measure and axes.
 
 ## Evaluation
 
-A separate CPU run used a real Qwen2.5-Coder 1.5B model via Ollama on three questions. It matched the Python oracle on the regional order count. Its channel query still referenced a missing column after repair, and its growth query returned different rows from the oracle. Ordered-row accuracy was **1/3**. [Live model outputs](model-results.json) · [Run log](https://github.com/phatnguyen196-solverboiz/market-lens-sql/actions/runs/46882216742)
+The initial free-form SQL pipeline scored **1/3** with Qwen2.5-Coder 1.5B. The channel query referred to `T2.name`, a missing column under that alias, after the allowed retry. The growth query returned `SUM(payments.amount)` by quarter. It ran successfully and produced revenue totals where the expected metric was period-over-period percentage change. Those two cases motivated the move to a typed metric plan and a shared SQL compiler. [Initial model outputs](model-results.json)
+
+The [hard benchmark](hard_questions.json) contains the original three questions, 23 additional answerable questions and six questions that should be declined. It covers distinct customer cohorts, missing quarters, split payments and multi-table joins on the seeded ledger and a [small hand-authored ledger](hard_ledger.sql). The same model digest runs the legacy and typed pipelines. A supported question scores only when the metric, scope and ordered rows all match independently computed Python expectations. A refusal scores only on an out-of-scope case. The benchmark records SQL, plan attempts and latency for inspection.
+
+```sh
+python benchmark_hard.py --out hard-model-results.json
+```
 
 The [100-case report](benchmark.json) records expected and actual ordered rows on five time scopes and two regional scopes. Its 50 easy, 30 medium and 20 hard cases exercise ten metric families. A separate Python oracle aggregates raw rows and counts customer sets independently of the SQL planner. The score describes template coverage over one synthetic dataset. A small hand-written ledger tests duplicate buyers, cancelled orders, split payments and missing quarters against fixed expected values. Other regression tests verify the model's repair payload, read-only enforcement, query limits and literal question rendering over HTTP.
