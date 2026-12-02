@@ -14,10 +14,22 @@ from store import initialize
 from typed_planner import model_analysis
 
 EXAMPLES = [
-    "So sánh tỷ lệ khách quay lại theo nhóm mã giảm giá quý 2 ở miền Nam?",
-    "Doanh thu theo danh mục quý 3?",
-    "Tăng trưởng doanh thu theo quý?",
-    "Số đơn quý 1?",
+    (
+        "Compare Q2 repeat-customer rates by coupon use in the South",
+        "So sánh tỷ lệ khách quay lại theo nhóm mã giảm giá quý 2 ở miền Nam?",
+    ),
+    (
+        "Q3 revenue by category",
+        "Doanh thu theo danh mục quý 3?",
+    ),
+    (
+        "Quarter-over-quarter revenue growth",
+        "Tăng trưởng doanh thu theo quý?",
+    ),
+    (
+        "Q1 order count",
+        "Số đơn quý 1?",
+    ),
 ]
 PAGE = Path(__file__).with_name("page.html").read_text(encoding="utf-8")
 
@@ -74,8 +86,8 @@ def create_server(path, analyzer, port):
                 except Exception as exc:
                     result = '<p role="alert">' + escape(str(exc)) + "</p>"
             examples = "".join(
-                '<a href="/?' + urlencode({"q": q}) + '">' + escape(q) + "</a>"
-                for q in EXAMPLES
+                '<a href="/?' + urlencode({"q": question}) + '">' + escape(label) + "</a>"
+                for label, question in EXAMPLES
             )
             fields = dict(
                 examples=examples, question=escape(question, quote=True), result=result

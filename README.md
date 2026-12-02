@@ -14,7 +14,9 @@ python -m unittest -v
 python benchmark.py
 ```
 
-Click a suggestion or enter a question about order counts, distinct buyers, units, refunds, average order value, revenue by payment method, channel or category, quarter-over-quarter growth, or repeat buyers by coupon use. Add a quarter or region. The default planner maps these ten intents to parameterized SQL. Its supported vocabulary is visible in [the planner](analysis_engine.py).
+The sample command asks: “Compare the Q2 repeat-customer rate by coupon use in the South.” The command uses Vietnamese because that is the workbench’s input language.
+
+Click an English-labeled suggestion to run its Vietnamese query, or enter a question in Vietnamese about order counts, distinct buyers, units, refunds, average order value, revenue by payment method, channel or category, quarter-over-quarter growth, or repeat buyers by coupon use. Add a quarter or region. The default planner maps these ten intents to parameterized SQL. Its supported vocabulary is visible in [the planner](analysis_engine.py).
 
 ## How the figures are calculated
 
