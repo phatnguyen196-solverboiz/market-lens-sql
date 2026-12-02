@@ -42,6 +42,8 @@ SIGNALS = {
         "khach rieng biet",
         "nguoi mua khac nhau",
         "khach khac nhau",
+        "khach duy nhat",
+        "nguoi mua duy nhat",
         "so khach",
         "distinct buyers",
     ),
@@ -52,7 +54,7 @@ SIGNALS = {
         "san pham da ban",
         "units sold",
     ),
-    "refund": ("hoan tien", "tra lai khach", "hoan lai", "refund"),
+    "refund": ("hoan tien", "tra lai khach", "hoan lai", "tien da hoan", "refund"),
     "basket": ("trung binh", "binh quan", "moi don chi", "average order"),
     "payment": (
         "phuong thuc",
@@ -62,9 +64,21 @@ SIGNALS = {
     ),
     "channel": ("kenh", "website", "ung dung", "tai quay", "channel"),
     "category": ("danh muc", "nhom mat hang", "nhom hang", "category"),
-    "growth": ("tang truong", "phan tram thay doi", "lien quy", "lien truoc", "growth"),
+    "growth": (
+        "tang truong",
+        "phan tram thay doi",
+        "lien quy",
+        "lien truoc",
+        "quy truoc",
+        "ky truoc",
+        "growth",
+    ),
     "cohort": ("quay lai", "da tung mua", "da mua truoc", "mua lan nua", "repeat"),
 }
+UNSUPPORTED = re.compile(
+    r"\b(?:do tuoi|gioi tinh|loi nhuan|top\s*\d+|ban chay nhat|theo thang|theo tuan|"
+    r"theo tinh|theo quan|theo thanh pho|theo tung san pham)\b"
+)
 REGIONS = {
     "": "all",
     "North": "mien bac|phia bac|north",
@@ -123,24 +137,46 @@ def explicit_scope(question):
     return {"q": next(iter(quarters), 0), "r": next(iter(regions), "")}
 
 
+def metric_choices(question):
+    text = fold(question)
+    if UNSUPPORTED.search(text):
+        raise PlanRejected("That breakdown or metric is outside the retail catalog.")
+    hints = [
+        name
+        for name, signals in SIGNALS.items()
+        if any(re.search(r"\b" + signal + r"\b", text) for signal in signals)
+    ]
+    if len(hints) == 1:
+        return hints
+    return [*(hints or METRICS), "clarify"]
+
+
 def local_plan(url, model):
     """Send a typed plan request to Ollama. Service errors propagate to the caller."""
-    definitions = "\n".join(f"- {name}: {meaning}" for name, meaning in METRICS.items())
 
-    def generate(question, scope, previous=None, error=None):
-        data = {"question": question, "required_scope": scope}
+    def generate(question, scope, choices, previous=None, error=None):
+        data = {
+            "question": question,
+            "required_scope": scope,
+            "allowed_intents": choices,
+        }
         if error:
             data.update(previous_plan=previous, plan_error=error)
-        text = fold(question)
-        data["metric_hints"] = [
-            name
-            for name, signals in SIGNALS.items()
-            if any(re.search(r"\b" + signal + r"\b", text) for signal in signals)
-        ]
+        definitions = "\n".join(
+            f"- {name}: {METRICS[name]}" for name in choices if name in METRICS
+        )
+        schema = {
+            **PLAN_SCHEMA,
+            "properties": {
+                "intent": {"type": "string", "enum": choices},
+                "q": {"type": "integer", "enum": [scope["q"]]},
+                "r": {"type": "string", "enum": [scope["r"]]},
+            },
+        }
         prompt = (
             "Chọn chỉ số bán lẻ chính mà câu hỏi yêu cầu. Trả về JSON gồm intent, q, r. "
-            "Sao chép q và r từ required_scope. metric_hints là gợi ý theo từ khóa; "
-            "đọc nghĩa câu hỏi để xác nhận. Các yêu cầu kỹ thuật như bỏ đơn hủy, "
+            "Sao chép q và r từ required_scope. Chọn intent trong allowed_intents. "
+            "Các yêu cầu kỹ thuật như bỏ đơn hủy, "
             "gộp thanh toán hoặc đếm khách duy nhất thường là một phần của chỉ số. "
             "Chọn clarify khi chỉ số không có trong danh sách, khi cần một chiều phân nhóm "
             "khác như độ tuổi hoặc khi người dùng yêu cầu hai chỉ số riêng.\n"
@@ -158,7 +194,7 @@ def local_plan(url, model):
         payload = {
             "model": model,
             "stream": False,
-            "format": PLAN_SCHEMA,
+            "format": schema,
             "options": {"temperature": 0, "seed": 406, "num_predict": 128},
             "prompt": prompt,
         }
@@ -176,7 +212,7 @@ def local_plan(url, model):
     return generate
 
 
-def validate_plan(raw, scope):
+def validate_plan(raw, scope, choices):
     try:
         plan = json.loads(raw)
     except json.JSONDecodeError as exc:
@@ -184,10 +220,7 @@ def validate_plan(raw, scope):
     if not isinstance(plan, dict) or set(plan) != {"intent", "q", "r"}:
         raise ValueError("Return exactly intent, q and r.")
     intent = plan["intent"]
-    if (
-        not isinstance(intent, str)
-        or intent not in PLAN_SCHEMA["properties"]["intent"]["enum"]
-    ):
+    if not isinstance(intent, str) or intent not in choices:
         raise ValueError("Choose a listed metric or clarify.")
     if type(plan["q"]) is not int or plan["q"] != scope["q"] or plan["r"] != scope["r"]:
         raise ValueError("Copy q and r exactly from required_scope.")
@@ -201,17 +234,20 @@ def model_analysis(url, model):
         if not question.strip() or len(question) > 500:
             raise PlanRejected("Enter one retail question of at most 500 characters.")
         scope = explicit_scope(question)
+        choices = metric_choices(question)
         attempts = []
         previous = error = None
         for _ in range(2):
-            raw = generate(question, scope, previous, error)
+            raw = generate(question, scope, choices, previous, error)
             try:
-                intent = validate_plan(raw, scope)
+                intent = validate_plan(raw, scope, choices)
             except ValueError as exc:
                 error, previous = str(exc), raw[:500]
                 attempts.append({"raw": previous, "error": error})
                 continue
-            attempts.append({"intent": intent, "parameters": scope})
+            attempts.append(
+                {"intent": intent, "parameters": scope, "allowed_intents": choices}
+            )
             if intent == "clarify":
                 raise PlanRejected(
                     "Ask for one supported retail metric. Use the examples to clarify the question.",

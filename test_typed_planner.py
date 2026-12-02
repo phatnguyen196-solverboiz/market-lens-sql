@@ -85,7 +85,8 @@ class TypedPlannerTests(unittest.TestCase):
         schema = sent["format"]
         self.assertIs(schema["additionalProperties"], False)
         self.assertCountEqual(schema["required"], ["intent", "q", "r"])
-        self.assertIn("clarify", schema["properties"]["intent"]["enum"])
+        self.assertEqual(schema["properties"]["intent"]["enum"], ["channel"])
+        self.assertEqual(schema["properties"]["q"]["enum"], [1])
         self.assertEqual(result["sql"], compile_sql("channel"))
         self.assertEqual(result["parameters"], {"q": 1, "r": ""})
         self.assertEqual(
@@ -154,7 +155,7 @@ class TypedPlannerTests(unittest.TestCase):
             ollama_fixture(invalid, "not valid JSON") as (analyze, requests),
             self.assertRaises(PlanRejected),
         ):
-            analyze(self.missing_db, "Lợi nhuận gộp là bao nhiêu?")
+            analyze(self.missing_db, "Ngân sách tuyển dụng là bao nhiêu?")
         self.assertEqual(len(requests), 2)
 
     def test_an_invented_quarter_or_region_never_narrows_an_unfiltered_question(self):
@@ -173,7 +174,7 @@ class TypedPlannerTests(unittest.TestCase):
             ollama_fixture(clarify) as (analyze, requests),
             self.assertRaises(PlanRejected),
         ):
-            analyze(self.missing_db, "Lợi nhuận gộp là bao nhiêu?")
+            analyze(self.missing_db, "Ngân sách tuyển dụng là bao nhiêu?")
         self.assertEqual(len(requests), 1)
 
     def test_contradictory_scope_is_rejected_before_any_model_call(self):
@@ -181,9 +182,19 @@ class TypedPlannerTests(unittest.TestCase):
             "Số đơn quý 1 và quý 2?",
             "Số đơn quý 8?",
             "Số đơn ở miền Nam và miền Bắc?",
+            "Số đơn theo độ tuổi ở miền Nam?",
         )
         with ollama_fixture() as (analyze, requests):
             for question in cases:
                 with self.subTest(question=question), self.assertRaises(PlanRejected):
                     analyze(self.missing_db, question)
         self.assertEqual(requests, [])
+
+    def test_model_cannot_replace_grounded_channel_with_order_count(self):
+        wrong = {"intent": "orders", "q": 1, "r": ""}
+        right = {"intent": "channel", "q": 1, "r": ""}
+        with ollama_fixture(wrong, right) as (analyze, requests):
+            result = analyze(self.path, "Doanh thu theo kênh trong quý 1?")
+        self.assertEqual(len(requests), 2)
+        self.assertEqual(result["intent"], "channel")
+        self.assertIn("error", result["plan_attempts"][0])
