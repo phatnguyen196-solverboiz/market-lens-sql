@@ -9,8 +9,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlsplit
 
-from analysis_engine import analyze, local_model
+from analysis_engine import analyze
 from store import initialize
+from typed_planner import model_analysis
 
 EXAMPLES = [
     "So sánh tỷ lệ khách quay lại theo nhóm mã giảm giá quý 2 ở miền Nam?",
@@ -56,7 +57,7 @@ def display(answer):
     )
 
 
-def create_server(path, generator, port):
+def create_server(path, analyzer, port):
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             parts = urlsplit(self.path)
@@ -69,7 +70,7 @@ def create_server(path, generator, port):
                 try:
                     if len(question) > 500:
                         raise ValueError("Question exceeds 500 characters.")
-                    result = display(analyze(path, question, generator))
+                    result = display((analyzer or analyze)(path, question))
                 except Exception as exc:
                     result = '<p role="alert">' + escape(str(exc)) + "</p>"
             examples = "".join(
@@ -91,8 +92,8 @@ def create_server(path, generator, port):
     return ThreadingHTTPServer(("127.0.0.1", port), Handler)
 
 
-def serve(path, generator, port):
-    with create_server(path, generator, port) as server:
+def serve(path, analyzer, port):
+    with create_server(path, analyzer, port) as server:
         print(f"Open http://127.0.0.1:{server.server_port}", flush=True)
         server.serve_forever()
 
@@ -105,16 +106,12 @@ if __name__ == "__main__":
     parser.add_argument("--model", help="Optional installed Ollama model")
     args = parser.parse_args()
     initialize(args.db)
-    generator = (
-        local_model(os.getenv("OLLAMA_URL", "http://127.0.0.1:11434"), args.model)
+    analyzer = (
+        model_analysis(os.getenv("OLLAMA_URL", "http://127.0.0.1:11434"), args.model)
         if args.model
-        else None
+        else analyze
     )
     if args.ask:
-        print(
-            json.dumps(
-                analyze(args.db, args.ask, generator), ensure_ascii=False, indent=2
-            )
-        )
+        print(json.dumps(analyzer(args.db, args.ask), ensure_ascii=False, indent=2))
     else:
-        serve(args.db, generator, args.port)
+        serve(args.db, analyzer, args.port)

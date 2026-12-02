@@ -1,0 +1,45 @@
+name: Benchmark Qwen on hard retail questions
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  score:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: docker run -d --name market-model -p 127.0.0.1:11434:11434 -e OLLAMA_KEEP_ALIVE=30m ollama/ollama:0.12.11
+      - run: curl -fsS --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:11434/api/version
+      - run: docker exec market-model ollama pull qwen2.5-coder:1.5b
+      - run: python -u benchmark_hard.py --shards 4 --shard ${{ matrix.shard }} --out /tmp/hard-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hard-results-${{ matrix.shard }}
+          path: /tmp/hard-${{ matrix.shard }}.json
+          if-no-files-found: error
+  report:
+    runs-on: ubuntu-24.04
+    needs: score
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: hard-results-*
+          merge-multiple: true
+          path: /tmp/shards
+      - run: python benchmark_hard.py --merge /tmp/shards/hard-*.json --out /tmp/hard-model-results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hard-model-results
+          path: /tmp/hard-model-results.json
+          if-no-files-found: error

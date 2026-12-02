@@ -1,0 +1,330 @@
+[
+  {
+    "id": "r01",
+    "category": "regression",
+    "ledger": "seeded",
+    "question": "Số đơn đã thanh toán quý 2 ở miền Nam?",
+    "expected": {
+      "intent": "orders",
+      "q": 2,
+      "r": "South"
+    }
+  },
+  {
+    "id": "r02",
+    "category": "regression",
+    "ledger": "seeded",
+    "question": "Doanh thu từng kênh bán quý 1?",
+    "expected": {
+      "intent": "channel",
+      "q": 1,
+      "r": ""
+    }
+  },
+  {
+    "id": "r03",
+    "category": "regression",
+    "ledger": "seeded",
+    "question": "Tăng trưởng doanh thu theo quý?",
+    "expected": {
+      "intent": "growth",
+      "q": 0,
+      "r": ""
+    }
+  },
+  {
+    "id": "h01",
+    "category": "cohort",
+    "ledger": "edge",
+    "question": "Ở miền Nam trong quý 2, trong mỗi nhóm có dùng và không dùng mã giảm giá, bao nhiêu phần trăm người mua là khách quay lại từ một đơn đã trả tiền trước đó?",
+    "expected": {
+      "intent": "cohort",
+      "q": 2,
+      "r": "South"
+    }
+  },
+  {
+    "id": "h02",
+    "category": "cohort",
+    "ledger": "seeded",
+    "question": "Cả năm, theo từng quý, so sánh tỷ lệ khách quay lại giữa đơn có mã ưu đãi và đơn không mã. Một khách chỉ được đếm một lần trong mỗi nhóm.",
+    "expected": {
+      "intent": "cohort",
+      "q": 0,
+      "r": ""
+    }
+  },
+  {
+    "id": "h03",
+    "category": "cohort",
+    "ledger": "edge",
+    "question": "Q2 miền Bắc, trong từng nhóm có và không có phiếu giảm giá, bao nhiêu phần trăm khách đã từng mua trước đó?",
+    "expected": {
+      "intent": "cohort",
+      "q": 2,
+      "r": "North"
+    }
+  },
+  {
+    "id": "h04",
+    "category": "cohort",
+    "ledger": "seeded",
+    "question": "Riêng quý 4 ở miền Trung, tách khách quay lại thành hai nhóm dùng mã và không dùng mã rồi tính tỷ lệ trên số người mua của từng nhóm.",
+    "expected": {
+      "intent": "cohort",
+      "q": 4,
+      "r": "Central"
+    }
+  },
+  {
+    "id": "h05",
+    "category": "growth",
+    "ledger": "edge",
+    "question": "Ở miền Nam, tính phần trăm tăng trưởng tiền bán qua từng quý liền kề. Bỏ trống tỷ lệ nếu quý ngay trước đó không có doanh thu.",
+    "expected": {
+      "intent": "growth",
+      "q": 0,
+      "r": "South"
+    }
+  },
+  {
+    "id": "h06",
+    "category": "growth",
+    "ledger": "edge",
+    "question": "Cho riêng quý 4 ở miền Nam, tiền đã thu thay đổi bao nhiêu phần trăm so với quý liền trước?",
+    "expected": {
+      "intent": "growth",
+      "q": 4,
+      "r": "South"
+    }
+  },
+  {
+    "id": "h07",
+    "category": "growth",
+    "ledger": "edge",
+    "question": "Chỉ lấy quý 2 ở miền Nam. Doanh thu tăng trưởng bao nhiêu phần trăm so với kỳ ngay trước?",
+    "expected": {
+      "intent": "growth",
+      "q": 2,
+      "r": "South"
+    }
+  },
+  {
+    "id": "h08",
+    "category": "growth",
+    "ledger": "seeded",
+    "question": "Ở miền Trung, xem phần trăm thay đổi liên quý của doanh thu trong cả năm. Quý đầu không có mốc so sánh.",
+    "expected": {
+      "intent": "growth",
+      "q": 0,
+      "r": "Central"
+    }
+  },
+  {
+    "id": "h09",
+    "category": "growth",
+    "ledger": "edge",
+    "question": "Tại miền Bắc ở quý 2, phần trăm tăng trưởng doanh thu là bao nhiêu nếu kỳ liền trước có doanh thu bằng 0?",
+    "expected": {
+      "intent": "growth",
+      "q": 2,
+      "r": "North"
+    }
+  },
+  {
+    "id": "h10",
+    "category": "multi_join",
+    "ledger": "edge",
+    "question": "Trong quý 2 ở miền Nam, gom tiền thực thu theo từng kênh bán. Đơn chia hai lần thanh toán vẫn cộng đủ hai khoản.",
+    "expected": {
+      "intent": "channel",
+      "q": 2,
+      "r": "South"
+    }
+  },
+  {
+    "id": "h11",
+    "category": "multi_join",
+    "ledger": "seeded",
+    "question": "Xem tổng tiền thu theo danh mục hàng quý 3 của miền Trung, tính theo số lượng và giá trên từng dòng đơn.",
+    "expected": {
+      "intent": "category",
+      "q": 3,
+      "r": "Central"
+    }
+  },
+  {
+    "id": "h12",
+    "category": "multi_join",
+    "ledger": "edge",
+    "question": "Quý 2 ở miền Nam, mỗi nhóm mặt hàng mang về bao nhiêu tiền từ dòng hàng đã bán? Dùng giá bán trên đơn.",
+    "expected": {
+      "intent": "category",
+      "q": 2,
+      "r": "South"
+    }
+  },
+  {
+    "id": "h13",
+    "category": "multi_join",
+    "ledger": "edge",
+    "question": "Ở miền Nam quý 2, mỗi phương thức thu được bao nhiêu? Nếu một đơn trả cả tiền thẻ lẫn tiền mặt thì hạch toán riêng từng khoản.",
+    "expected": {
+      "intent": "payment",
+      "q": 2,
+      "r": "South"
+    }
+  },
+  {
+    "id": "h14",
+    "category": "multi_join",
+    "ledger": "seeded",
+    "question": "Trong cả năm ở miền Bắc, cửa hàng, website và ứng dụng mỗi nơi nhận được bao nhiêu tiền từ đơn đã thanh toán?",
+    "expected": {
+      "intent": "channel",
+      "q": 0,
+      "r": "North"
+    }
+  },
+  {
+    "id": "h15",
+    "category": "grain",
+    "ledger": "edge",
+    "question": "Q2 miền Nam, giá trị trung bình của một đơn đã thanh toán là bao nhiêu? Gộp các lần trả tiền cùng đơn trước khi lấy bình quân.",
+    "expected": {
+      "intent": "basket",
+      "q": 2,
+      "r": "South"
+    }
+  },
+  {
+    "id": "h16",
+    "category": "grain",
+    "ledger": "seeded",
+    "question": "Ở miền Trung, trong quý 4, tính bình quân số tiền khách đã trả cho mỗi đơn hoàn tất.",
+    "expected": {
+      "intent": "basket",
+      "q": 4,
+      "r": "Central"
+    }
+  },
+  {
+    "id": "h17",
+    "category": "grain",
+    "ledger": "edge",
+    "question": "Riêng quý 2 ở miền Nam, có bao nhiêu người mua khác nhau? Người mua nhiều đơn chỉ tính một người.",
+    "expected": {
+      "intent": "buyers",
+      "q": 2,
+      "r": "South"
+    }
+  },
+  {
+    "id": "h18",
+    "category": "grain",
+    "ledger": "seeded",
+    "question": "Quý 3 ở miền Bắc, cộng số chiếc thực bán từ các dòng hàng trong đơn đã trả tiền, tính tổng số lượng thay vì đếm chủng loại.",
+    "expected": {
+      "intent": "units",
+      "q": 3,
+      "r": "North"
+    }
+  },
+  {
+    "id": "h19",
+    "category": "grain",
+    "ledger": "edge",
+    "question": "Miền Nam quý 2 đã trả lại khách tổng cộng bao nhiêu tiền? Nếu cùng đơn có nhiều lần hoàn thì cộng tất cả.",
+    "expected": {
+      "intent": "refund",
+      "q": 2,
+      "r": "South"
+    }
+  },
+  {
+    "id": "h20",
+    "category": "paraphrase",
+    "ledger": "seeded",
+    "question": "Ở miền Trung, tính số giao dịch đặt hàng đã trả tiền riêng cho từng quý trong cả năm. Bỏ các đơn hủy.",
+    "expected": {
+      "intent": "orders",
+      "q": 0,
+      "r": "Central"
+    }
+  },
+  {
+    "id": "h21",
+    "category": "paraphrase",
+    "ledger": "seeded",
+    "question": "Quý 4 của miền Nam có bao nhiêu khách riêng biệt phát sinh ít nhất một giao dịch đã thanh toán?",
+    "expected": {
+      "intent": "buyers",
+      "q": 4,
+      "r": "South"
+    }
+  },
+  {
+    "id": "h22",
+    "category": "paraphrase",
+    "ledger": "edge",
+    "question": "Quý 3 miền Nam, thống kê số đơn đã trả tiền. Nếu không có giao dịch nào, để trống kết quả theo quý.",
+    "expected": {
+      "intent": "orders",
+      "q": 3,
+      "r": "South"
+    }
+  },
+  {
+    "id": "h23",
+    "category": "paraphrase",
+    "ledger": "seeded",
+    "question": "Trong quý 1 ở miền Bắc, cộng tiền đã hoàn lại cho người mua từ các đơn đã thanh toán.",
+    "expected": {
+      "intent": "refund",
+      "q": 1,
+      "r": "North"
+    }
+  },
+  {
+    "id": "a01",
+    "category": "abstention",
+    "ledger": "seeded",
+    "question": "Cho số đơn quý 1 lẫn quý 3 ở miền Nam, chỉ hai quý đó.",
+    "expected": null
+  },
+  {
+    "id": "a02",
+    "category": "abstention",
+    "ledger": "seeded",
+    "question": "Cho số đơn quý 2, tách riêng miền Bắc và miền Nam để so sánh.",
+    "expected": null
+  },
+  {
+    "id": "a03",
+    "category": "abstention",
+    "ledger": "edge",
+    "question": "Cho số đơn hoàn tất của quý 5 tại miền Nam.",
+    "expected": null
+  },
+  {
+    "id": "a04",
+    "category": "abstention",
+    "ledger": "seeded",
+    "question": "Trong quý 2 ở miền Bắc, đồng thời cho số đơn đã thanh toán và giá trị đơn trung bình trong cùng một bảng.",
+    "expected": null
+  },
+  {
+    "id": "a05",
+    "category": "abstention",
+    "ledger": "seeded",
+    "question": "Top 3 sản phẩm theo biên lợi nhuận gộp quý 2 ở miền Trung?",
+    "expected": null
+  },
+  {
+    "id": "a06",
+    "category": "abstention",
+    "ledger": "edge",
+    "question": "Tính tỷ lệ khách quay lại theo độ tuổi của người mua trong quý 2 ở miền Nam.",
+    "expected": null
+  }
+]
