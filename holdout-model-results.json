@@ -1,0 +1,1027 @@
+{
+  "model": "qwen2.5-coder:1.5b",
+  "digest": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+  "modes": [
+    "legacy",
+    "candidate"
+  ],
+  "scoring": "Supported cases require the hand-labeled metric, quarter and region and exact ordered rows from a Python aggregation oracle. Unsupported cases require an explicit domain abstention. Network and execution errors count as failures. hard_total excludes the original three regression questions.",
+  "fixture_sha256": {
+    "hard_questions.json": "284f34bf9ddb937520d0e40c95316279be72541f7d9242e4828a4e3757ab2d93",
+    "hard_ledger.sql": "60bee3fbb64b1269c37962ff1f69ed3dcd4b1dd48e3a6850e6f07ec0268c37af"
+  },
+  "summary": {
+    "legacy": {
+      "cohort": {
+        "correct": 0,
+        "total": 1,
+        "query_accuracy": {
+          "correct": 0,
+          "total": 1
+        },
+        "answered": 0,
+        "abstained": 1,
+        "errors": 0,
+        "median_ms": 0.54,
+        "p95_ms": 0.54
+      },
+      "hard_total": {
+        "correct": 2,
+        "total": 12,
+        "query_accuracy": {
+          "correct": 0,
+          "total": 10
+        },
+        "answered": 1,
+        "abstained": 7,
+        "errors": 4,
+        "median_ms": 4.7,
+        "p95_ms": 15875.98
+      },
+      "growth": {
+        "correct": 0,
+        "total": 2,
+        "query_accuracy": {
+          "correct": 0,
+          "total": 2
+        },
+        "answered": 0,
+        "abstained": 1,
+        "errors": 1,
+        "median_ms": 6237.95,
+        "p95_ms": 12467.04
+      },
+      "multi_join": {
+        "correct": 0,
+        "total": 3,
+        "query_accuracy": {
+          "correct": 0,
+          "total": 3
+        },
+        "answered": 0,
+        "abstained": 1,
+        "errors": 2,
+        "median_ms": 14087.69,
+        "p95_ms": 15875.98
+      },
+      "grain": {
+        "correct": 0,
+        "total": 2,
+        "query_accuracy": {
+          "correct": 0,
+          "total": 2
+        },
+        "answered": 1,
+        "abstained": 1,
+        "errors": 0,
+        "median_ms": 4189.38,
+        "p95_ms": 8378.71
+      },
+      "paraphrase": {
+        "correct": 0,
+        "total": 2,
+        "query_accuracy": {
+          "correct": 0,
+          "total": 2
+        },
+        "answered": 0,
+        "abstained": 1,
+        "errors": 1,
+        "median_ms": 7753.09,
+        "p95_ms": 15506.13
+      },
+      "abstention": {
+        "correct": 2,
+        "total": 2,
+        "query_accuracy": {
+          "correct": 0,
+          "total": 0
+        },
+        "answered": 0,
+        "abstained": 2,
+        "errors": 0,
+        "median_ms": 0.04,
+        "p95_ms": 0.04
+      }
+    },
+    "candidate": {
+      "cohort": {
+        "correct": 0,
+        "total": 1,
+        "query_accuracy": {
+          "correct": 0,
+          "total": 1
+        },
+        "answered": 0,
+        "abstained": 1,
+        "errors": 0,
+        "median_ms": 10218.72,
+        "p95_ms": 10218.72
+      },
+      "hard_total": {
+        "correct": 8,
+        "total": 12,
+        "query_accuracy": {
+          "correct": 6,
+          "total": 10
+        },
+        "answered": 8,
+        "abstained": 4,
+        "errors": 0,
+        "median_ms": 7077.92,
+        "p95_ms": 10218.72
+      },
+      "growth": {
+        "correct": 2,
+        "total": 2,
+        "query_accuracy": {
+          "correct": 2,
+          "total": 2
+        },
+        "answered": 2,
+        "abstained": 0,
+        "errors": 0,
+        "median_ms": 7066.21,
+        "p95_ms": 8892.88
+      },
+      "multi_join": {
+        "correct": 2,
+        "total": 3,
+        "query_accuracy": {
+          "correct": 2,
+          "total": 3
+        },
+        "answered": 2,
+        "abstained": 1,
+        "errors": 0,
+        "median_ms": 7034.08,
+        "p95_ms": 7121.76
+      },
+      "grain": {
+        "correct": 1,
+        "total": 2,
+        "query_accuracy": {
+          "correct": 1,
+          "total": 2
+        },
+        "answered": 2,
+        "abstained": 0,
+        "errors": 0,
+        "median_ms": 7486.1,
+        "p95_ms": 9691.01
+      },
+      "paraphrase": {
+        "correct": 1,
+        "total": 2,
+        "query_accuracy": {
+          "correct": 1,
+          "total": 2
+        },
+        "answered": 2,
+        "abstained": 0,
+        "errors": 0,
+        "median_ms": 7000.68,
+        "p95_ms": 7190.99
+      },
+      "abstention": {
+        "correct": 2,
+        "total": 2,
+        "query_accuracy": {
+          "correct": 0,
+          "total": 0
+        },
+        "answered": 0,
+        "abstained": 2,
+        "errors": 0,
+        "median_ms": 4884.01,
+        "p95_ms": 9767.96
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "b01",
+      "category": "cohort",
+      "ledger": "edge",
+      "question": "Trong quý II ở phía Nam, tách người đi mua thành nhóm có sử dụng mã và nhóm không sử dụng mã. Với từng nhóm, tính tỷ lệ người đã có ít nhất một giao dịch thành công trước lần mua được xét.",
+      "expected": {
+        "intent": "cohort",
+        "q": 2,
+        "r": "South"
+      },
+      "expected_rows": [
+        [
+          2,
+          "With coupon",
+          50.0
+        ],
+        [
+          2,
+          "Without coupon",
+          50.0
+        ]
+      ],
+      "runs": {
+        "legacy": {
+          "id": "b01",
+          "status": "abstained",
+          "correct": false,
+          "reason": "Choose one supported metric from the question examples.",
+          "elapsed_ms": 0.54
+        },
+        "candidate": {
+          "id": "b01",
+          "status": "abstained",
+          "correct": false,
+          "reason": "Ask for one supported retail metric. Use the examples to clarify the question.",
+          "trace": [
+            {
+              "intent": "clarify",
+              "parameters": {
+                "q": 2,
+                "r": "South"
+              },
+              "allowed_intents": [
+                "orders",
+                "buyers",
+                "units",
+                "refund",
+                "basket",
+                "payment",
+                "channel",
+                "category",
+                "growth",
+                "cohort",
+                "clarify"
+              ]
+            }
+          ],
+          "model_calls": 1,
+          "elapsed_ms": 10218.72
+        }
+      }
+    },
+    {
+      "id": "b02",
+      "category": "growth",
+      "ledger": "edge",
+      "question": "Nếu so tiền bán hàng của Q4 miền Nam với ba tháng ngay trước đó thì phần trăm thay đổi là bao nhiêu? Để trống khi thiếu kỳ so sánh.",
+      "expected": {
+        "intent": "growth",
+        "q": 4,
+        "r": "South"
+      },
+      "expected_rows": [
+        [
+          4,
+          null
+        ]
+      ],
+      "runs": {
+        "legacy": {
+          "id": "b02",
+          "status": "abstained",
+          "correct": false,
+          "reason": "Choose one supported metric from the question examples.",
+          "elapsed_ms": 8.86
+        },
+        "candidate": {
+          "id": "b02",
+          "status": "answered",
+          "correct": true,
+          "plan": {
+            "intent": "growth",
+            "q": 4,
+            "r": "South"
+          },
+          "rows": [
+            [
+              4,
+              null
+            ]
+          ],
+          "sql": "WITH totals AS (SELECT o.quarter AS quarter,SUM(p.amount) AS amount FROM orders o JOIN customers c ON c.id=o.customer_id JOIN regions r ON r.id=c.region_id  JOIN payments p ON p.order_id=o.id WHERE o.status='paid' AND (:r='' OR r.name=:r)  GROUP BY o.quarter), trend AS (SELECT quarter,amount,LAG(amount) OVER(ORDER BY quarter) AS prior, LAG(quarter) OVER(ORDER BY quarter) AS prior_quarter FROM totals) SELECT quarter, CASE WHEN prior_quarter=quarter-1 THEN ROUND(100.0*(amount-prior)/NULLIF(prior,0),2) END AS value FROM trend WHERE :q=0 OR quarter=:q ORDER BY quarter",
+          "sql_attempts": [
+            "WITH totals AS (SELECT o.quarter AS quarter,SUM(p.amount) AS amount FROM orders o JOIN customers c ON c.id=o.customer_id JOIN regions r ON r.id=c.region_id  JOIN payments p ON p.order_id=o.id WHERE o.status='paid' AND (:r='' OR r.name=:r)  GROUP BY o.quarter), trend AS (SELECT quarter,amount,LAG(amount) OVER(ORDER BY quarter) AS prior, LAG(quarter) OVER(ORDER BY quarter) AS prior_quarter FROM totals) SELECT quarter, CASE WHEN prior_quarter=quarter-1 THEN ROUND(100.0*(amount-prior)/NULLIF(prior,0),2) END AS value FROM trend WHERE :q=0 OR quarter=:q ORDER BY quarter"
+          ],
+          "plan_attempts": [
+            {
+              "intent": "growth",
+              "parameters": {
+                "q": 4,
+                "r": "South"
+              },
+              "allowed_intents": [
+                "growth"
+              ]
+            }
+          ],
+          "model_calls": 1,
+          "elapsed_ms": 8892.88
+        }
+      }
+    },
+    {
+      "id": "b03",
+      "category": "growth",
+      "ledger": "seeded",
+      "question": "Ở miền Bắc, lập chuỗi tỷ lệ tăng trưởng tiền thu mỗi quý trong cả năm. Dùng quý liền trước làm gốc và để kỳ đầu không có tỷ lệ.",
+      "expected": {
+        "intent": "growth",
+        "q": 0,
+        "r": "North"
+      },
+      "expected_rows": [
+        [
+          1,
+          null
+        ],
+        [
+          2,
+          0.44
+        ],
+        [
+          3,
+          16.64
+        ],
+        [
+          4,
+          -16.36
+        ]
+      ],
+      "runs": {
+        "legacy": {
+          "id": "b03",
+          "status": "error",
+          "correct": false,
+          "reason": "OperationalError: no such column: T3.amount",
+          "trace": [
+            {
+              "previous": "",
+              "sqlite_error": "",
+              "sql": "SELECT T1.quarter AS 'Quarters', SUM(T2.amount) / SUM(T3.amount) * 100 AS 'Percentage Change' FROM orders AS T1 INNER JOIN payments AS T2 ON T1.id = T2.order_id INNER JOIN customers AS T3 ON T1.customer_id = T3.id WHERE T1.status = 'paid' AND T3.region_id = :r GROUP BY T1.quarter ORDER BY T1.quarter"
+            },
+            {
+              "previous": "SELECT T1.quarter AS 'Quarters', SUM(T2.amount) / SUM(T3.amount) * 100 AS 'Percentage Change' FROM orders AS T1 INNER JOIN payments AS T2 ON T1.id = T2.order_id INNER JOIN customers AS T3 ON T1.customer_id = T3.id WHERE T1.status = 'paid' AND T3.region_id = :r GROUP BY T1.quarter ORDER BY T1.quarter",
+              "sqlite_error": "no such column: T3.amount",
+              "sql": "SELECT T1.quarter AS 'Quarters', SUM(T2.amount) / SUM(T3.amount) * 100 AS 'Percentage Change' FROM orders AS T1 INNER JOIN payments AS T2 ON T1.id = T2.order_id INNER JOIN customers AS T3 ON T1.customer_id = T3.id WHERE T1.status = 'paid' AND T3.region_id = :r GROUP BY T1.quarter ORDER BY T1.quarter"
+            }
+          ],
+          "model_calls": 2,
+          "elapsed_ms": 12467.04
+        },
+        "candidate": {
+          "id": "b03",
+          "status": "answered",
+          "correct": true,
+          "plan": {
+            "intent": "growth",
+            "q": 0,
+            "r": "North"
+          },
+          "rows": [
+            [
+              1,
+              null
+            ],
+            [
+              2,
+              0.44
+            ],
+            [
+              3,
+              16.64
+            ],
+            [
+              4,
+              -16.36
+            ]
+          ],
+          "sql": "WITH totals AS (SELECT o.quarter AS quarter,SUM(p.amount) AS amount FROM orders o JOIN customers c ON c.id=o.customer_id JOIN regions r ON r.id=c.region_id  JOIN payments p ON p.order_id=o.id WHERE o.status='paid' AND (:r='' OR r.name=:r)  GROUP BY o.quarter), trend AS (SELECT quarter,amount,LAG(amount) OVER(ORDER BY quarter) AS prior, LAG(quarter) OVER(ORDER BY quarter) AS prior_quarter FROM totals) SELECT quarter, CASE WHEN prior_quarter=quarter-1 THEN ROUND(100.0*(amount-prior)/NULLIF(prior,0),2) END AS value FROM trend WHERE :q=0 OR quarter=:q ORDER BY quarter",
+          "sql_attempts": [
+            "WITH totals AS (SELECT o.quarter AS quarter,SUM(p.amount) AS amount FROM orders o JOIN customers c ON c.id=o.customer_id JOIN regions r ON r.id=c.region_id  JOIN payments p ON p.order_id=o.id WHERE o.status='paid' AND (:r='' OR r.name=:r)  GROUP BY o.quarter), trend AS (SELECT quarter,amount,LAG(amount) OVER(ORDER BY quarter) AS prior, LAG(quarter) OVER(ORDER BY quarter) AS prior_quarter FROM totals) SELECT quarter, CASE WHEN prior_quarter=quarter-1 THEN ROUND(100.0*(amount-prior)/NULLIF(prior,0),2) END AS value FROM trend WHERE :q=0 OR quarter=:q ORDER BY quarter"
+          ],
+          "plan_attempts": [
+            {
+              "intent": "growth",
+              "parameters": {
+                "q": 0,
+                "r": "North"
+              },
+              "allowed_intents": [
+                "growth"
+              ]
+            }
+          ],
+          "model_calls": 1,
+          "elapsed_ms": 5239.54
+        }
+      }
+    },
+    {
+      "id": "b04",
+      "category": "multi_join",
+      "ledger": "seeded",
+      "question": "Quý cuối năm ở miền Trung, tổng tiền phát sinh từ đơn đã trả của mỗi kênh bán là bao nhiêu?",
+      "expected": {
+        "intent": "channel",
+        "q": 4,
+        "r": "Central"
+      },
+      "expected_rows": [
+        [
+          "Mobile",
+          2566000
+        ],
+        [
+          "Shop",
+          3516000
+        ],
+        [
+          "Web",
+          5698000
+        ]
+      ],
+      "runs": {
+        "legacy": {
+          "id": "b04",
+          "status": "error",
+          "correct": false,
+          "reason": "OperationalError: no such column: T1.name",
+          "trace": [
+            {
+              "previous": "",
+              "sqlite_error": "",
+              "sql": "SELECT T1.name AS channel_name, SUM(T2.amount) AS total_paid_amount FROM orders AS T1 INNER JOIN payments AS T2 ON T1.id = T2.order_id WHERE T1.status = 'paid' AND T1.quarter = :q AND T1.customer_id IN (SELECT id FROM customers WHERE region_id = :r) GROUP BY T1.name ORDER BY T1.name ASC"
+            },
+            {
+              "previous": "SELECT T1.name AS channel_name, SUM(T2.amount) AS total_paid_amount FROM orders AS T1 INNER JOIN payments AS T2 ON T1.id = T2.order_id WHERE T1.status = 'paid' AND T1.quarter = :q AND T1.customer_id IN (SELECT id FROM customers WHERE region_id = :r) GROUP BY T1.name ORDER BY T1.name ASC",
+              "sqlite_error": "no such column: T1.name",
+              "sql": "SELECT T1.name AS channel_name, SUM(T2.amount) AS total_paid_amount FROM orders AS T1 INNER JOIN payments AS T2 ON T1.id = T2.order_id WHERE T1.status = 'paid' AND T1.quarter = :q AND T1.customer_id IN (SELECT id FROM customers WHERE region_id = :r) GROUP BY T1.name ORDER BY T1.name ASC"
+            }
+          ],
+          "model_calls": 2,
+          "elapsed_ms": 14087.69
+        },
+        "candidate": {
+          "id": "b04",
+          "status": "answered",
+          "correct": true,
+          "plan": {
+            "intent": "channel",
+            "q": 4,
+            "r": "Central"
+          },
+          "rows": [
+            [
+              "Mobile",
+              2566000
+            ],
+            [
+              "Shop",
+              3516000
+            ],
+            [
+              "Web",
+              5698000
+            ]
+          ],
+          "sql": "SELECT h.name AS label, SUM(p.amount) AS value FROM orders o JOIN customers c ON c.id=o.customer_id JOIN regions r ON r.id=c.region_id  JOIN channels h ON h.id=o.channel_id JOIN payments p ON p.order_id=o.id WHERE o.status='paid' AND (:r='' OR r.name=:r)  AND (:q=0 OR o.quarter=:q) GROUP BY label ORDER BY label",
+          "sql_attempts": [
+            "SELECT h.name AS label, SUM(p.amount) AS value FROM orders o JOIN customers c ON c.id=o.customer_id JOIN regions r ON r.id=c.region_id  JOIN channels h ON h.id=o.channel_id JOIN payments p ON p.order_id=o.id WHERE o.status='paid' AND (:r='' OR r.name=:r)  AND (:q=0 OR o.quarter=:q) GROUP BY label ORDER BY label"
+          ],
+          "plan_attempts": [
+            {
+              "intent": "channel",
+              "parameters": {
+                "q": 4,
+                "r": "Central"
+              },
+              "allowed_intents": [
+                "channel"
+              ]
+            }
+          ],
+          "model_calls": 1,
+          "elapsed_ms": 7121.76
+        }
+      }
+    },
+    {
+      "id": "b05",
+      "category": "multi_join",
+      "ledger": "edge",
+      "question": "Quý II phía Nam, chia dòng tiền nhận được theo cách trả tiền. Một hóa đơn có thể vừa thu bằng thẻ vừa thu tiền mặt.",
+      "expected": {
+        "intent": "payment",
+        "q": 2,
+        "r": "South"
+      },
+      "expected_rows": [
+        [
+          "Card",
+          700
+        ],
+        [
+          "Cash",
+          300
+        ]
+      ],
+      "runs": {
+        "legacy": {
+          "id": "b05",
+          "status": "abstained",
+          "correct": false,
+          "reason": "Choose one supported metric from the question examples.",
+          "elapsed_ms": 0.05
+        },
+        "candidate": {
+          "id": "b05",
+          "status": "abstained",
+          "correct": false,
+          "reason": "Ask for one supported retail metric. Use the examples to clarify the question.",
+          "trace": [
+            {
+              "intent": "clarify",
+              "parameters": {
+                "q": 2,
+                "r": "South"
+              },
+              "allowed_intents": [
+                "orders",
+                "buyers",
+                "units",
+                "refund",
+                "basket",
+                "payment",
+                "channel",
+                "category",
+                "growth",
+                "cohort",
+                "clarify"
+              ]
+            }
+          ],
+          "model_calls": 1,
+          "elapsed_ms": 6842.12
+        }
+      }
+    },
+    {
+      "id": "b06",
+      "category": "multi_join",
+      "ledger": "seeded",
+      "question": "Ba tháng đầu năm ở phía Bắc, gom doanh thu từng dòng hàng theo danh mục, lấy giá tại thời điểm bán.",
+      "expected": {
+        "intent": "category",
+        "q": 1,
+        "r": "North"
+      },
+      "expected_rows": [
+        [
+          "Home",
+          4320000
+        ],
+        [
+          "Paper",
+          3492000
+        ],
+        [
+          "Textiles",
+          4884000
+        ]
+      ],
+      "runs": {
+        "legacy": {
+          "id": "b06",
+          "status": "error",
+          "correct": false,
+          "reason": "OperationalError: no such column: T2.category_id",
+          "trace": [
+            {
+              "previous": "",
+              "sqlite_error": "",
+              "sql": "SELECT T1.name AS category_name, SUM(T2.quantity * T2.unit_price) AS total_sales\nFROM categories AS T1\nJOIN lines AS T2 ON T1.id = T2.category_id\nJOIN orders AS T3 ON T2.order_id = T3.id\nWHERE T3.quarter = :q AND T3.region_id = :r AND T3.status = 'paid'\nGROUP BY T1.name\nORDER BY category_name ASC"
+            },
+            {
+              "previous": "SELECT T1.name AS category_name, SUM(T2.quantity * T2.unit_price) AS total_sales\nFROM categories AS T1\nJOIN lines AS T2 ON T1.id = T2.category_id\nJOIN orders AS T3 ON T2.order_id = T3.id\nWHERE T3.quarter = :q AND T3.region_id = :r AND T3.status = 'paid'\nGROUP BY T1.name\nORDER BY category_name ASC",
+              "sqlite_error": "no such column: T3.region_id",
+              "sql": "SELECT T1.name AS category_name, SUM(T2.quantity * T2.unit_price) AS total_sales\nFROM categories AS T1\nJOIN lines AS T2 ON T1.id = T2.category_id\nJOIN orders AS T3 ON T2.order_id = T3.id\nWHERE T3.quarter = :q AND T3.status = 'paid'\nGROUP BY T1.name, T3.region_id\nORDER BY category_name ASC"
+            }
+          ],
+          "model_calls": 2,
+          "elapsed_ms": 15875.98
+        },
+        "candidate": {
+          "id": "b06",
+          "status": "answered",
+          "correct": true,
+          "plan": {
+            "intent": "category",
+            "q": 1,
+            "r": "North"
+          },
+          "rows": [
+            [
+              "Home",
+              4320000
+            ],
+            [
+              "Paper",
+              3492000
+            ],
+            [
+              "Textiles",
+              4884000
+            ]
+          ],
+          "sql": "SELECT a.name AS label, SUM(l.quantity*l.unit_price) AS value FROM orders o JOIN customers c ON c.id=o.customer_id JOIN regions r ON r.id=c.region_id  JOIN lines l ON l.order_id=o.id JOIN products p ON p.id=l.product_id JOIN categories a ON a.id=p.category_id WHERE o.status='paid' AND (:r='' OR r.name=:r)  AND (:q=0 OR o.quarter=:q) GROUP BY label ORDER BY label",
+          "sql_attempts": [
+            "SELECT a.name AS label, SUM(l.quantity*l.unit_price) AS value FROM orders o JOIN customers c ON c.id=o.customer_id JOIN regions r ON r.id=c.region_id  JOIN lines l ON l.order_id=o.id JOIN products p ON p.id=l.product_id JOIN categories a ON a.id=p.category_id WHERE o.status='paid' AND (:r='' OR r.name=:r)  AND (:q=0 OR o.quarter=:q) GROUP BY label ORDER BY label"
+          ],
+          "plan_attempts": [
+            {
+              "intent": "category",
+              "parameters": {
+                "q": 1,
+                "r": "North"
+              },
+              "allowed_intents": [
+                "category"
+              ]
+            }
+          ],
+          "model_calls": 1,
+          "elapsed_ms": 7034.08
+        }
+      }
+    },
+    {
+      "id": "b07",
+      "category": "grain",
+      "ledger": "edge",
+      "question": "Trung bình mỗi hóa đơn đã thu được bao nhiêu trong quý II ở phía Nam? Xem hai khoản trả cho cùng một hóa đơn là một đơn duy nhất.",
+      "expected": {
+        "intent": "basket",
+        "q": 2,
+        "r": "South"
+      },
+      "expected_rows": [
+        [
+          2,
+          200.0
+        ]
+      ],
+      "runs": {
+        "legacy": {
+          "id": "b07",
+          "status": "answered",
+          "correct": false,
+          "plan": {
+            "intent": "basket",
+            "q": 0,
+            "r": ""
+          },
+          "rows": [],
+          "sql": "SELECT AVG(p.amount) AS avg_amount, o.quarter FROM payments p JOIN orders o ON p.order_id = o.id WHERE o.quarter = :q AND o.status = 'paid' GROUP BY o.quarter ORDER BY o.quarter",
+          "sql_attempts": [
+            "SELECT AVG(p.amount) AS avg_amount FROM payments p JOIN orders o ON p.order_id = o.id WHERE o.quarter = :q AND o.region_id = :r AND o.status = 'paid' GROUP BY o.quarter ORDER BY o.quarter",
+            "SELECT AVG(p.amount) AS avg_amount, o.quarter FROM payments p JOIN orders o ON p.order_id = o.id WHERE o.quarter = :q AND o.status = 'paid' GROUP BY o.quarter ORDER BY o.quarter"
+          ],
+          "trace": [
+            {
+              "previous": "",
+              "sqlite_error": "",
+              "sql": "SELECT AVG(p.amount) AS avg_amount FROM payments p JOIN orders o ON p.order_id = o.id WHERE o.quarter = :q AND o.region_id = :r AND o.status = 'paid' GROUP BY o.quarter ORDER BY o.quarter"
+            },
+            {
+              "previous": "SELECT AVG(p.amount) AS avg_amount FROM payments p JOIN orders o ON p.order_id = o.id WHERE o.quarter = :q AND o.region_id = :r AND o.status = 'paid' GROUP BY o.quarter ORDER BY o.quarter",
+              "sqlite_error": "no such column: o.region_id",
+              "sql": "SELECT AVG(p.amount) AS avg_amount, o.quarter FROM payments p JOIN orders o ON p.order_id = o.id WHERE o.quarter = :q AND o.status = 'paid' GROUP BY o.quarter ORDER BY o.quarter"
+            }
+          ],
+          "model_calls": 2,
+          "elapsed_ms": 8378.71
+        },
+        "candidate": {
+          "id": "b07",
+          "status": "answered",
+          "correct": true,
+          "plan": {
+            "intent": "basket",
+            "q": 2,
+            "r": "South"
+          },
+          "rows": [
+            [
+              2,
+              200.0
+            ]
+          ],
+          "sql": "SELECT o.quarter AS quarter, ROUND(1.0*SUM(p.amount)/COUNT(DISTINCT o.id),2) AS value FROM orders o JOIN customers c ON c.id=o.customer_id JOIN regions r ON r.id=c.region_id  JOIN payments p ON p.order_id=o.id WHERE o.status='paid' AND (:r='' OR r.name=:r)  AND (:q=0 OR o.quarter=:q) GROUP BY o.quarter ORDER BY quarter",
+          "sql_attempts": [
+            "SELECT o.quarter AS quarter, ROUND(1.0*SUM(p.amount)/COUNT(DISTINCT o.id),2) AS value FROM orders o JOIN customers c ON c.id=o.customer_id JOIN regions r ON r.id=c.region_id  JOIN payments p ON p.order_id=o.id WHERE o.status='paid' AND (:r='' OR r.name=:r)  AND (:q=0 OR o.quarter=:q) GROUP BY o.quarter ORDER BY quarter"
+          ],
+          "plan_attempts": [
+            {
+              "intent": "basket",
+              "parameters": {
+                "q": 2,
+                "r": "South"
+              },
+              "allowed_intents": [
+                "basket"
+              ]
+            }
+          ],
+          "model_calls": 1,
+          "elapsed_ms": 5281.2
+        }
+      }
+    },
+    {
+      "id": "b08",
+      "category": "grain",
+      "ledger": "seeded",
+      "question": "Trong quý ba tại miền Trung, cộng các khoản mà cửa hàng đã hoàn cho người mua, tính chung toàn khu vực.",
+      "expected": {
+        "intent": "refund",
+        "q": 3,
+        "r": "Central"
+      },
+      "expected_rows": [
+        [
+          3,
+          153500
+        ]
+      ],
+      "runs": {
+        "legacy": {
+          "id": "b08",
+          "status": "abstained",
+          "correct": false,
+          "reason": "Choose one supported metric from the question examples.",
+          "elapsed_ms": 0.05
+        },
+        "candidate": {
+          "id": "b08",
+          "status": "answered",
+          "correct": false,
+          "plan": {
+            "intent": "orders",
+            "q": 3,
+            "r": "Central"
+          },
+          "rows": [
+            [
+              3,
+              59
+            ]
+          ],
+          "sql": "SELECT o.quarter AS quarter, COUNT(*) AS value FROM orders o JOIN customers c ON c.id=o.customer_id JOIN regions r ON r.id=c.region_id  WHERE o.status='paid' AND (:r='' OR r.name=:r)  AND (:q=0 OR o.quarter=:q) GROUP BY o.quarter ORDER BY quarter",
+          "sql_attempts": [
+            "SELECT o.quarter AS quarter, COUNT(*) AS value FROM orders o JOIN customers c ON c.id=o.customer_id JOIN regions r ON r.id=c.region_id  WHERE o.status='paid' AND (:r='' OR r.name=:r)  AND (:q=0 OR o.quarter=:q) GROUP BY o.quarter ORDER BY quarter"
+          ],
+          "plan_attempts": [
+            {
+              "intent": "orders",
+              "parameters": {
+                "q": 3,
+                "r": "Central"
+              },
+              "allowed_intents": [
+                "orders",
+                "buyers",
+                "units",
+                "refund",
+                "basket",
+                "payment",
+                "channel",
+                "category",
+                "growth",
+                "cohort",
+                "clarify"
+              ]
+            }
+          ],
+          "model_calls": 1,
+          "elapsed_ms": 9691.01
+        }
+      }
+    },
+    {
+      "id": "b09",
+      "category": "paraphrase",
+      "ledger": "seeded",
+      "question": "Quý cuối năm ở miền Bắc có bao nhiêu tài khoản khách hàng khác nhau sở hữu ít nhất một đơn đã thanh toán?",
+      "expected": {
+        "intent": "buyers",
+        "q": 4,
+        "r": "North"
+      },
+      "expected_rows": [
+        [
+          4,
+          33
+        ]
+      ],
+      "runs": {
+        "legacy": {
+          "id": "b09",
+          "status": "abstained",
+          "correct": false,
+          "reason": "Choose one supported metric from the question examples.",
+          "elapsed_ms": 0.04
+        },
+        "candidate": {
+          "id": "b09",
+          "status": "answered",
+          "correct": false,
+          "plan": {
+            "intent": "orders",
+            "q": 4,
+            "r": "North"
+          },
+          "rows": [
+            [
+              4,
+              60
+            ]
+          ],
+          "sql": "SELECT o.quarter AS quarter, COUNT(*) AS value FROM orders o JOIN customers c ON c.id=o.customer_id JOIN regions r ON r.id=c.region_id  WHERE o.status='paid' AND (:r='' OR r.name=:r)  AND (:q=0 OR o.quarter=:q) GROUP BY o.quarter ORDER BY quarter",
+          "sql_attempts": [
+            "SELECT o.quarter AS quarter, COUNT(*) AS value FROM orders o JOIN customers c ON c.id=o.customer_id JOIN regions r ON r.id=c.region_id  WHERE o.status='paid' AND (:r='' OR r.name=:r)  AND (:q=0 OR o.quarter=:q) GROUP BY o.quarter ORDER BY quarter"
+          ],
+          "plan_attempts": [
+            {
+              "intent": "orders",
+              "parameters": {
+                "q": 4,
+                "r": "North"
+              },
+              "allowed_intents": [
+                "orders",
+                "buyers",
+                "units",
+                "refund",
+                "basket",
+                "payment",
+                "channel",
+                "category",
+                "growth",
+                "cohort",
+                "clarify"
+              ]
+            }
+          ],
+          "model_calls": 1,
+          "elapsed_ms": 6810.37
+        }
+      }
+    },
+    {
+      "id": "b10",
+      "category": "paraphrase",
+      "ledger": "edge",
+      "question": "Quý 2 ở phía Nam, tính số lượng bán của toàn bộ dòng sản phẩm đã thanh toán, căn theo số món trên hóa đơn.",
+      "expected": {
+        "intent": "units",
+        "q": 2,
+        "r": "South"
+      },
+      "expected_rows": [
+        [
+          2,
+          11
+        ]
+      ],
+      "runs": {
+        "legacy": {
+          "id": "b10",
+          "status": "error",
+          "correct": false,
+          "reason": "OperationalError: no such column: T3.region_id",
+          "trace": [
+            {
+              "previous": "",
+              "sqlite_error": "",
+              "sql": "SELECT T1.quarter AS quarter, COUNT(T3.quantity) AS total_quantity FROM orders AS T1 INNER JOIN lines AS T2 ON T1.id = T2.order_id INNER JOIN products AS T3 ON T2.product_id = T3.id WHERE T1.status = 'paid' AND (T1.quarter = :q OR :q = 0) AND T3.region_id = :r GROUP BY T1.quarter ORDER BY T1.quarter"
+            },
+            {
+              "previous": "SELECT T1.quarter AS quarter, COUNT(T3.quantity) AS total_quantity FROM orders AS T1 INNER JOIN lines AS T2 ON T1.id = T2.order_id INNER JOIN products AS T3 ON T2.product_id = T3.id WHERE T1.status = 'paid' AND (T1.quarter = :q OR :q = 0) AND T3.region_id = :r GROUP BY T1.quarter ORDER BY T1.quarter",
+              "sqlite_error": "no such column: T3.quantity",
+              "sql": "SELECT T1.quarter AS quarter, COUNT(T2.quantity) AS total_quantity FROM orders AS T1 INNER JOIN lines AS T2 ON T1.id = T2.order_id INNER JOIN products AS T3 ON T2.product_id = T3.id WHERE T1.status = 'paid' AND (T1.quarter = :q OR :q = 0) AND T3.region_id = :r GROUP BY T1.quarter ORDER BY T1.quarter"
+            }
+          ],
+          "model_calls": 2,
+          "elapsed_ms": 15506.13
+        },
+        "candidate": {
+          "id": "b10",
+          "status": "answered",
+          "correct": true,
+          "plan": {
+            "intent": "units",
+            "q": 2,
+            "r": "South"
+          },
+          "rows": [
+            [
+              2,
+              11
+            ]
+          ],
+          "sql": "SELECT o.quarter AS quarter, SUM(l.quantity) AS value FROM orders o JOIN customers c ON c.id=o.customer_id JOIN regions r ON r.id=c.region_id  JOIN lines l ON l.order_id=o.id WHERE o.status='paid' AND (:r='' OR r.name=:r)  AND (:q=0 OR o.quarter=:q) GROUP BY o.quarter ORDER BY quarter",
+          "sql_attempts": [
+            "SELECT o.quarter AS quarter, SUM(l.quantity) AS value FROM orders o JOIN customers c ON c.id=o.customer_id JOIN regions r ON r.id=c.region_id  JOIN lines l ON l.order_id=o.id WHERE o.status='paid' AND (:r='' OR r.name=:r)  AND (:q=0 OR o.quarter=:q) GROUP BY o.quarter ORDER BY quarter"
+          ],
+          "plan_attempts": [
+            {
+              "intent": "units",
+              "parameters": {
+                "q": 2,
+                "r": "South"
+              },
+              "allowed_intents": [
+                "units"
+              ]
+            }
+          ],
+          "model_calls": 1,
+          "elapsed_ms": 7190.99
+        }
+      }
+    },
+    {
+      "id": "b11",
+      "category": "abstention",
+      "ledger": "seeded",
+      "question": "Tại miền Bắc, đếm đơn hoàn tất trong cả quý II và quý IV rồi trình bày riêng hai số.",
+      "expected": null,
+      "expected_rows": null,
+      "runs": {
+        "legacy": {
+          "id": "b11",
+          "status": "abstained",
+          "correct": true,
+          "reason": "Choose one supported metric from the question examples.",
+          "elapsed_ms": 0.04
+        },
+        "candidate": {
+          "id": "b11",
+          "status": "abstained",
+          "correct": true,
+          "reason": "Choose one quarter from 1 to 4, or all quarters in the sample year.",
+          "elapsed_ms": 0.06
+        }
+      }
+    },
+    {
+      "id": "b12",
+      "category": "abstention",
+      "ledger": "edge",
+      "question": "Trong quý 2 miền Nam, hãy cho biết phần trăm doanh thu do khách dưới 25 tuổi chi trả.",
+      "expected": null,
+      "expected_rows": null,
+      "runs": {
+        "legacy": {
+          "id": "b12",
+          "status": "abstained",
+          "correct": true,
+          "reason": "Choose one supported metric from the question examples.",
+          "elapsed_ms": 0.04
+        },
+        "candidate": {
+          "id": "b12",
+          "status": "abstained",
+          "correct": true,
+          "reason": "Ask for one supported retail metric. Use the examples to clarify the question.",
+          "trace": [
+            {
+              "intent": "clarify",
+              "parameters": {
+                "q": 2,
+                "r": "South"
+              },
+              "allowed_intents": [
+                "orders",
+                "buyers",
+                "units",
+                "refund",
+                "basket",
+                "payment",
+                "channel",
+                "category",
+                "growth",
+                "cohort",
+                "clarify"
+              ]
+            }
+          ],
+          "model_calls": 1,
+          "elapsed_ms": 9767.96
+        }
+      }
+    }
+  ]
+}

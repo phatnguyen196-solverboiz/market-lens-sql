@@ -32,10 +32,10 @@ METRICS = {
 }
 SIGNALS = {
     "orders": (
-        "so don",
-        "bao nhieu don",
+        r"so don(?! vi\b)",
+        r"bao nhieu don(?! vi\b)",
         "so giao dich dat hang",
-        "dem don",
+        r"dem don(?! vi\b)",
         "order count",
     ),
     "buyers": (

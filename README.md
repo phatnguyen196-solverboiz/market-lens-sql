@@ -29,18 +29,29 @@ ollama pull qwen2.5-coder:1.5b
 python app.py --model qwen2.5-coder:1.5b
 ```
 
-Set `OLLAMA_URL` to change the local service address. Qwen selects one of the ten business metrics or asks for clarification. The browser accepts Vietnamese paraphrases. Explicit quarter and region filters are extracted from the question, then checked against the model's JSON plan. One retry is available for malformed plans or altered filters. A valid metric compiles to parameterized SQL with the appropriate joins, grouping and window functions. The browser exposes the SQL and linked tables. SQLite opens in read-only mode with table and function restrictions, a time limit and a 200-row cap.
+Set `OLLAMA_URL` to change the local service address. The planner uses a domain vocabulary to identify likely metrics and rejects recognized unsupported groupings. Qwen receives a constrained JSON schema. An unambiguous vocabulary match constrains the metric to one choice. Where the vocabulary matches several metrics or gives no evidence, Qwen chooses from the applicable options or asks for clarification. Explicit quarter and region filters stay fixed across model calls. One retry handles a malformed or incompatible plan. A valid metric compiles to parameterized SQL with the appropriate joins, grouping and window functions. The browser exposes the SQL and linked tables. SQLite opens in read-only mode with table and function restrictions, a time limit and a 200-row cap.
 
 The planner supports one metric, one region or all regions, and one quarter or all quarters in the sample year. The recognized quarter forms include Arabic and Roman numerals, such as `quý 2` and `quý II`. A question can still be assigned to the wrong metric, so check the returned measure and axes.
 
 ## Evaluation
 
-The initial free-form SQL pipeline scored **1/3** with Qwen2.5-Coder 1.5B. The channel query referred to `T2.name`, a missing column under that alias, after the allowed retry. The growth query returned `SUM(payments.amount)` by quarter. It ran successfully and produced revenue totals where the expected metric was period-over-period percentage change. Those two cases motivated the move to a typed metric plan and a shared SQL compiler. [Initial model outputs](model-results.json)
+The initial free-form SQL pipeline scored **1/3** with Qwen2.5-Coder 1.5B. The channel query joined `customers` as `T2`, tried to group by a nonexistent `T2.name` and repeated that query after SQLite reported the missing column. The correct grouping uses `channels.name` through `orders.channel_id`. The growth query returned `SUM(payments.amount)` by quarter. It executed successfully and produced revenue totals where the expected metric was the percentage change from the preceding calendar quarter. Those cases motivated the move to a typed metric plan and a shared SQL compiler. [Initial model outputs](model-results.json)
 
-The [hard benchmark](hard_questions.json) contains the original three questions, 23 additional answerable questions and six questions that should be declined. It covers distinct customer cohorts, missing quarters, split payments and multi-table joins on the seeded ledger and a [small hand-authored ledger](hard_ledger.sql). The same model digest runs the legacy and typed pipelines. A supported question scores only when the metric, scope and ordered rows all match independently computed Python expectations. A refusal scores only on an out-of-scope case. The benchmark records SQL, plan attempts and latency for inspection.
+The [hard benchmark](hard_questions.json) contains the original three questions, 23 additional answerable questions and six questions that should be declined. A [separate 12-question set](holdout_questions.json) uses independently written questions with both answerable and out-of-scope requests. The suites cover distinct customer cohorts, missing quarters, split payments and multi-table joins on the seeded ledger and a [small hand-authored ledger](hard_ledger.sql). Both pipelines use the same model weights. A supported question scores only when the metric, scope and ordered rows all match independently computed Python expectations. A refusal scores only on an out-of-scope case. The benchmark records SQL, plan attempts and latency for inspection.
+
+| Suite | Legacy prompt-to-SQL | Constrained Qwen pipeline |
+| --- | ---: | ---: |
+| Original three, replayed on the same run | 0/3 | 3/3 |
+| Additional hard queries | 1/23 | 23/23 |
+| Out-of-scope questions in the hard suite | 5/6 | 5/6 |
+| Independently written follow-up queries | 0/10 | 6/10 |
+| Out-of-scope questions in the follow-up suite | 2/2 | 2/2 |
+
+The run used Qwen2.5-Coder 1.5B with Ollama 0.12.11 on CPU. The older 1/3 smoke run remains available above. In the paired run, legacy SQL also missed the previously correct order-count question. The compiler owns the SQL in the constrained pipeline. The 26 answerable questions in the main suite had a single grounded metric. The follow-up set still exposed mistakes in free metric selection, including two questions that mapped incorrectly to order count. The pipeline also returned order count for a request for order count and average order value that should have been declined. The evaluation covers a fictional fixed retail catalog. [Main results and SQL traces](hard-model-results.json) · [Follow-up results](holdout-model-results.json) · [Run log](https://github.com/phatnguyen196-solverboiz/market-lens-sql/actions/runs/46892658540)
 
 ```sh
 python benchmark_hard.py --out hard-model-results.json
+python benchmark_hard.py --fixture holdout_questions.json --out holdout-model-results.json
 ```
 
 The [100-case report](benchmark.json) records expected and actual ordered rows on five time scopes and two regional scopes. Its 50 easy, 30 medium and 20 hard cases exercise ten metric families. A separate Python oracle aggregates raw rows and counts customer sets independently of the SQL planner. The score describes template coverage over one synthetic dataset. A small hand-written ledger tests duplicate buyers, cancelled orders, split payments and missing quarters against fixed expected values. Other regression tests verify the model's repair payload, read-only enforcement, query limits and literal question rendering over HTTP.

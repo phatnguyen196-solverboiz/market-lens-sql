@@ -198,3 +198,16 @@ class TypedPlannerTests(unittest.TestCase):
         self.assertEqual(len(requests), 2)
         self.assertEqual(result["intent"], "channel")
         self.assertIn("error", result["plan_attempts"][0])
+
+    def test_model_selects_a_metric_when_no_vocabulary_rule_matches(self):
+        question = "Quý 1, có bao nhiêu đơn vị hàng hóa được khách lấy?"
+        with ollama_fixture({"intent": "units", "q": 1, "r": ""}) as (
+            analyze,
+            requests,
+        ):
+            result = analyze(self.path, question)
+        choices = requests[0][2]["format"]["properties"]["intent"]["enum"]
+        self.assertIn("clarify", choices)
+        self.assertIn("buyers", choices)
+        self.assertIn("units", choices)
+        self.assertEqual(result["sql"], compile_sql("units"))
