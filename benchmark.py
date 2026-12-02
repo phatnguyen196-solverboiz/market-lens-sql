@@ -54,8 +54,12 @@ def oracle(db, metric, q, region):
     channel = dict(db.execute("SELECT id,name FROM channels"))
     categories = dict(db.execute("SELECT id,name FROM categories"))
     products = dict(db.execute("SELECT id,category_id FROM products"))
-    payments = {i: (kind, n) for i, kind, n in db.execute("SELECT * FROM payments")}
-    returns = dict(db.execute("SELECT * FROM returns"))
+    payments = defaultdict(list)
+    for order, method, amount in db.execute("SELECT * FROM payments"):
+        payments[order].append((method, amount))
+    returns = Counter()
+    for order, value in db.execute("SELECT * FROM returns"):
+        returns[order] += value
     lines = defaultdict(list)
     for o, p, n, price in db.execute("SELECT * FROM lines"):
         lines[o].append((p, n, price))
@@ -73,7 +77,9 @@ def oracle(db, metric, q, region):
         seen.add(c)
         if q and quarter != q and metric != "growth":
             continue
-        method, amount = payments[o]
+        if metric in {"basket", "channel", "growth", "payment"} and not payments[o]:
+            continue
+        amount = sum(amount for _, amount in payments[o])
         if metric == "orders":
             totals[quarter] += 1
         elif metric == "buyers":
@@ -87,7 +93,8 @@ def oracle(db, metric, q, region):
             totals[quarter] += amount
             counts[quarter] += 1
         elif metric == "payment":
-            totals[method] += amount
+            for method, value in payments[o]:
+                totals[method] += value
         elif metric == "channel":
             totals[channel[ch]] += amount
         elif metric == "category":
@@ -111,7 +118,7 @@ def oracle(db, metric, q, region):
                     [
                         k,
                         None
-                        if previous is None
+                        if not previous
                         else money_round(Decimal(100) * (v - previous) / previous),
                     ]
                 )

@@ -77,7 +77,10 @@ SPECS = {
     "orders": ("COUNT(*)", ""),
     "buyers": ("COUNT(DISTINCT o.customer_id)", ""),
     "units": ("SUM(l.quantity)", " JOIN lines l ON l.order_id=o.id"),
-    "basket": ("ROUND(AVG(p.amount),2)", " JOIN payments p ON p.order_id=o.id"),
+    "basket": (
+        "ROUND(1.0*SUM(p.amount)/COUNT(DISTINCT o.id),2)",
+        " JOIN payments p ON p.order_id=o.id",
+    ),
     "refund": ("SUM(COALESCE(t.value,0))", " LEFT JOIN returns t ON t.order_id=o.id"),
 }
 
@@ -132,8 +135,11 @@ def compile_sql(intent):
             + " JOIN payments p ON p.order_id=o.id"
             + WHERE
             + " GROUP BY o.quarter), "
-            "trend AS (SELECT quarter,amount,LAG(amount) OVER(ORDER BY quarter) AS prior FROM totals) "
-            "SELECT quarter,ROUND(100.0*(amount-prior)/NULLIF(prior,0),2) AS value FROM trend WHERE :q=0 OR quarter=:q ORDER BY quarter"
+            "trend AS (SELECT quarter,amount,LAG(amount) OVER(ORDER BY quarter) AS prior, "
+            "LAG(quarter) OVER(ORDER BY quarter) AS prior_quarter FROM totals) "
+            "SELECT quarter, CASE WHEN prior_quarter=quarter-1 THEN "
+            "ROUND(100.0*(amount-prior)/NULLIF(prior,0),2) END AS value "
+            "FROM trend WHERE :q=0 OR quarter=:q ORDER BY quarter"
         )
     return (
         "WITH history AS (SELECT o.quarter AS quarter,o.customer_id AS customer,CASE WHEN k.id IS NULL THEN 'Without coupon' ELSE 'With coupon' END AS cohort, "

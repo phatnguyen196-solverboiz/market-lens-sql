@@ -1,12 +1,14 @@
 """Local browser interface and single-question CLI for Market Lens."""
 
 import argparse
-from html import escape
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
+import re
+from html import escape
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urlencode, urlsplit
+
 from analysis_engine import analyze, local_model
 from store import initialize
 
@@ -54,7 +56,7 @@ def display(answer):
     )
 
 
-def serve(path, generator, port):
+def create_server(path, generator, port):
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             parts = urlsplit(self.path)
@@ -70,26 +72,29 @@ def serve(path, generator, port):
                     result = display(analyze(path, question, generator))
                 except Exception as exc:
                     result = '<p role="alert">' + escape(str(exc)) + "</p>"
-            from urllib.parse import urlencode
-
             examples = "".join(
                 '<a href="/?' + urlencode({"q": q}) + '">' + escape(q) + "</a>"
                 for q in EXAMPLES
             )
-            body = (
-                PAGE.replace("{{examples}}", examples)
-                .replace("{{question}}", escape(question, quote=True))
-                .replace("{{result}}", result)
-                .encode()
+            fields = dict(
+                examples=examples, question=escape(question, quote=True), result=result
             )
+            body = re.sub(
+                r"\{\{(examples|question|result)\}\}", lambda m: fields[m[1]], PAGE
+            ).encode()
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
 
-    print(f"Open http://127.0.0.1:{port}", flush=True)
-    ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
+    return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+
+
+def serve(path, generator, port):
+    with create_server(path, generator, port) as server:
+        print(f"Open http://127.0.0.1:{server.server_port}", flush=True)
+        server.serve_forever()
 
 
 if __name__ == "__main__":
