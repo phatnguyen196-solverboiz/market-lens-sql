@@ -1,0 +1,18 @@
+name: Measure optional Ollama planner
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run -d --name market-model -p 127.0.0.1:11434:11434 ollama/ollama:0.12.11
+      - run: curl -fsS --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:11434/api/version
+      - run: docker exec market-model ollama pull qwen2.5-coder:1.5b
+      - run: python measure_model.py /tmp/model-results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model-evaluation
+          path: /tmp/model-results.json

@@ -1,0 +1,2747 @@
+{
+  "method": "100 authored, in-grammar questions on synthetic retail data; Python aggregation oracle",
+  "levels": {
+    "easy": {
+      "passed": 50,
+      "total": 50
+    },
+    "medium": {
+      "passed": 30,
+      "total": 30
+    },
+    "hard": {
+      "passed": 20,
+      "total": 20
+    }
+  },
+  "cases": [
+    {
+      "question": "Số đơn đã thanh toán cả năm?",
+      "level": "easy",
+      "metric": "orders",
+      "expected": [
+        [
+          1,
+          182
+        ],
+        [
+          2,
+          182
+        ],
+        [
+          3,
+          182
+        ],
+        [
+          4,
+          182
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          182
+        ],
+        [
+          2,
+          182
+        ],
+        [
+          3,
+          182
+        ],
+        [
+          4,
+          182
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Có bao nhiêu đơn đã hoàn tất cả năm ở miền Nam?",
+      "level": "easy",
+      "metric": "orders",
+      "expected": [
+        [
+          1,
+          55
+        ],
+        [
+          2,
+          54
+        ],
+        [
+          3,
+          55
+        ],
+        [
+          4,
+          60
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          55
+        ],
+        [
+          2,
+          54
+        ],
+        [
+          3,
+          55
+        ],
+        [
+          4,
+          60
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Có bao nhiêu đơn đã hoàn tất quý 1?",
+      "level": "easy",
+      "metric": "orders",
+      "expected": [
+        [
+          1,
+          182
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          182
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Số đơn đã thanh toán quý 1 ở miền Nam?",
+      "level": "easy",
+      "metric": "orders",
+      "expected": [
+        [
+          1,
+          55
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          55
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Số đơn đã thanh toán quý 2?",
+      "level": "easy",
+      "metric": "orders",
+      "expected": [
+        [
+          2,
+          182
+        ]
+      ],
+      "actual": [
+        [
+          2,
+          182
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Có bao nhiêu đơn đã hoàn tất quý 2 ở miền Nam?",
+      "level": "easy",
+      "metric": "orders",
+      "expected": [
+        [
+          2,
+          54
+        ]
+      ],
+      "actual": [
+        [
+          2,
+          54
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Có bao nhiêu đơn đã hoàn tất quý 3?",
+      "level": "easy",
+      "metric": "orders",
+      "expected": [
+        [
+          3,
+          182
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          182
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Số đơn đã thanh toán quý 3 ở miền Nam?",
+      "level": "easy",
+      "metric": "orders",
+      "expected": [
+        [
+          3,
+          55
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          55
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Số đơn đã thanh toán quý 4?",
+      "level": "easy",
+      "metric": "orders",
+      "expected": [
+        [
+          4,
+          182
+        ]
+      ],
+      "actual": [
+        [
+          4,
+          182
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Có bao nhiêu đơn đã hoàn tất quý 4 ở miền Nam?",
+      "level": "easy",
+      "metric": "orders",
+      "expected": [
+        [
+          4,
+          60
+        ]
+      ],
+      "actual": [
+        [
+          4,
+          60
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Số khách mua hàng cả năm?",
+      "level": "easy",
+      "metric": "buyers",
+      "expected": [
+        [
+          1,
+          95
+        ],
+        [
+          2,
+          87
+        ],
+        [
+          3,
+          86
+        ],
+        [
+          4,
+          100
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          95
+        ],
+        [
+          2,
+          87
+        ],
+        [
+          3,
+          86
+        ],
+        [
+          4,
+          100
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Đếm khách hàng mua hàng cả năm ở miền Nam?",
+      "level": "easy",
+      "metric": "buyers",
+      "expected": [
+        [
+          1,
+          31
+        ],
+        [
+          2,
+          27
+        ],
+        [
+          3,
+          28
+        ],
+        [
+          4,
+          37
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          31
+        ],
+        [
+          2,
+          27
+        ],
+        [
+          3,
+          28
+        ],
+        [
+          4,
+          37
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Đếm khách hàng mua hàng quý 1?",
+      "level": "easy",
+      "metric": "buyers",
+      "expected": [
+        [
+          1,
+          95
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          95
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Số khách mua hàng quý 1 ở miền Nam?",
+      "level": "easy",
+      "metric": "buyers",
+      "expected": [
+        [
+          1,
+          31
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          31
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Số khách mua hàng quý 2?",
+      "level": "easy",
+      "metric": "buyers",
+      "expected": [
+        [
+          2,
+          87
+        ]
+      ],
+      "actual": [
+        [
+          2,
+          87
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Đếm khách hàng mua hàng quý 2 ở miền Nam?",
+      "level": "easy",
+      "metric": "buyers",
+      "expected": [
+        [
+          2,
+          27
+        ]
+      ],
+      "actual": [
+        [
+          2,
+          27
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Đếm khách hàng mua hàng quý 3?",
+      "level": "easy",
+      "metric": "buyers",
+      "expected": [
+        [
+          3,
+          86
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          86
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Số khách mua hàng quý 3 ở miền Nam?",
+      "level": "easy",
+      "metric": "buyers",
+      "expected": [
+        [
+          3,
+          28
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          28
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Số khách mua hàng quý 4?",
+      "level": "easy",
+      "metric": "buyers",
+      "expected": [
+        [
+          4,
+          100
+        ]
+      ],
+      "actual": [
+        [
+          4,
+          100
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Đếm khách hàng mua hàng quý 4 ở miền Nam?",
+      "level": "easy",
+      "metric": "buyers",
+      "expected": [
+        [
+          4,
+          37
+        ]
+      ],
+      "actual": [
+        [
+          4,
+          37
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Số lượng bán theo quý cả năm?",
+      "level": "easy",
+      "metric": "units",
+      "expected": [
+        [
+          1,
+          1138
+        ],
+        [
+          2,
+          1158
+        ],
+        [
+          3,
+          1206
+        ],
+        [
+          4,
+          1089
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          1138
+        ],
+        [
+          2,
+          1158
+        ],
+        [
+          3,
+          1206
+        ],
+        [
+          4,
+          1089
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Bao nhiêu sản phẩm đã bán cả năm ở miền Nam?",
+      "level": "easy",
+      "metric": "units",
+      "expected": [
+        [
+          1,
+          353
+        ],
+        [
+          2,
+          320
+        ],
+        [
+          3,
+          355
+        ],
+        [
+          4,
+          345
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          353
+        ],
+        [
+          2,
+          320
+        ],
+        [
+          3,
+          355
+        ],
+        [
+          4,
+          345
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Bao nhiêu sản phẩm đã bán quý 1?",
+      "level": "easy",
+      "metric": "units",
+      "expected": [
+        [
+          1,
+          1138
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          1138
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Số lượng bán theo quý quý 1 ở miền Nam?",
+      "level": "easy",
+      "metric": "units",
+      "expected": [
+        [
+          1,
+          353
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          353
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Số lượng bán theo quý quý 2?",
+      "level": "easy",
+      "metric": "units",
+      "expected": [
+        [
+          2,
+          1158
+        ]
+      ],
+      "actual": [
+        [
+          2,
+          1158
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Bao nhiêu sản phẩm đã bán quý 2 ở miền Nam?",
+      "level": "easy",
+      "metric": "units",
+      "expected": [
+        [
+          2,
+          320
+        ]
+      ],
+      "actual": [
+        [
+          2,
+          320
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Bao nhiêu sản phẩm đã bán quý 3?",
+      "level": "easy",
+      "metric": "units",
+      "expected": [
+        [
+          3,
+          1206
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          1206
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Số lượng bán theo quý quý 3 ở miền Nam?",
+      "level": "easy",
+      "metric": "units",
+      "expected": [
+        [
+          3,
+          355
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          355
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Số lượng bán theo quý quý 4?",
+      "level": "easy",
+      "metric": "units",
+      "expected": [
+        [
+          4,
+          1089
+        ]
+      ],
+      "actual": [
+        [
+          4,
+          1089
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Bao nhiêu sản phẩm đã bán quý 4 ở miền Nam?",
+      "level": "easy",
+      "metric": "units",
+      "expected": [
+        [
+          4,
+          345
+        ]
+      ],
+      "actual": [
+        [
+          4,
+          345
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Số tiền hoàn tiền cả năm?",
+      "level": "easy",
+      "metric": "refund",
+      "expected": [
+        [
+          1,
+          885500
+        ],
+        [
+          2,
+          598500
+        ],
+        [
+          3,
+          776500
+        ],
+        [
+          4,
+          590500
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          885500
+        ],
+        [
+          2,
+          598500
+        ],
+        [
+          3,
+          776500
+        ],
+        [
+          4,
+          590500
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Tổng hoàn tiền đã ghi nhận cả năm ở miền Nam?",
+      "level": "easy",
+      "metric": "refund",
+      "expected": [
+        [
+          1,
+          351000
+        ],
+        [
+          2,
+          76500
+        ],
+        [
+          3,
+          162500
+        ],
+        [
+          4,
+          113000
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          351000
+        ],
+        [
+          2,
+          76500
+        ],
+        [
+          3,
+          162500
+        ],
+        [
+          4,
+          113000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Tổng hoàn tiền đã ghi nhận quý 1?",
+      "level": "easy",
+      "metric": "refund",
+      "expected": [
+        [
+          1,
+          885500
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          885500
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Số tiền hoàn tiền quý 1 ở miền Nam?",
+      "level": "easy",
+      "metric": "refund",
+      "expected": [
+        [
+          1,
+          351000
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          351000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Số tiền hoàn tiền quý 2?",
+      "level": "easy",
+      "metric": "refund",
+      "expected": [
+        [
+          2,
+          598500
+        ]
+      ],
+      "actual": [
+        [
+          2,
+          598500
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Tổng hoàn tiền đã ghi nhận quý 2 ở miền Nam?",
+      "level": "easy",
+      "metric": "refund",
+      "expected": [
+        [
+          2,
+          76500
+        ]
+      ],
+      "actual": [
+        [
+          2,
+          76500
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Tổng hoàn tiền đã ghi nhận quý 3?",
+      "level": "easy",
+      "metric": "refund",
+      "expected": [
+        [
+          3,
+          776500
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          776500
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Số tiền hoàn tiền quý 3 ở miền Nam?",
+      "level": "easy",
+      "metric": "refund",
+      "expected": [
+        [
+          3,
+          162500
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          162500
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Số tiền hoàn tiền quý 4?",
+      "level": "easy",
+      "metric": "refund",
+      "expected": [
+        [
+          4,
+          590500
+        ]
+      ],
+      "actual": [
+        [
+          4,
+          590500
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Tổng hoàn tiền đã ghi nhận quý 4 ở miền Nam?",
+      "level": "easy",
+      "metric": "refund",
+      "expected": [
+        [
+          4,
+          113000
+        ]
+      ],
+      "actual": [
+        [
+          4,
+          113000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Giá trị đơn trung bình cả năm?",
+      "level": "easy",
+      "metric": "basket",
+      "expected": [
+        [
+          1,
+          201296.7
+        ],
+        [
+          2,
+          207538.46
+        ],
+        [
+          3,
+          213406.59
+        ],
+        [
+          4,
+          194802.2
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          201296.7
+        ],
+        [
+          2,
+          207538.46
+        ],
+        [
+          3,
+          213406.59
+        ],
+        [
+          4,
+          194802.2
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Trung bình một đơn đã trả bao nhiêu cả năm ở miền Nam?",
+      "level": "easy",
+      "metric": "basket",
+      "expected": [
+        [
+          1,
+          217600.0
+        ],
+        [
+          2,
+          196148.15
+        ],
+        [
+          3,
+          214436.36
+        ],
+        [
+          4,
+          187233.33
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          217600.0
+        ],
+        [
+          2,
+          196148.15
+        ],
+        [
+          3,
+          214436.36
+        ],
+        [
+          4,
+          187233.33
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Trung bình một đơn đã trả bao nhiêu quý 1?",
+      "level": "easy",
+      "metric": "basket",
+      "expected": [
+        [
+          1,
+          201296.7
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          201296.7
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Giá trị đơn trung bình quý 1 ở miền Nam?",
+      "level": "easy",
+      "metric": "basket",
+      "expected": [
+        [
+          1,
+          217600.0
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          217600.0
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Giá trị đơn trung bình quý 2?",
+      "level": "easy",
+      "metric": "basket",
+      "expected": [
+        [
+          2,
+          207538.46
+        ]
+      ],
+      "actual": [
+        [
+          2,
+          207538.46
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Trung bình một đơn đã trả bao nhiêu quý 2 ở miền Nam?",
+      "level": "easy",
+      "metric": "basket",
+      "expected": [
+        [
+          2,
+          196148.15
+        ]
+      ],
+      "actual": [
+        [
+          2,
+          196148.15
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Trung bình một đơn đã trả bao nhiêu quý 3?",
+      "level": "easy",
+      "metric": "basket",
+      "expected": [
+        [
+          3,
+          213406.59
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          213406.59
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Giá trị đơn trung bình quý 3 ở miền Nam?",
+      "level": "easy",
+      "metric": "basket",
+      "expected": [
+        [
+          3,
+          214436.36
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          214436.36
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Giá trị đơn trung bình quý 4?",
+      "level": "easy",
+      "metric": "basket",
+      "expected": [
+        [
+          4,
+          194802.2
+        ]
+      ],
+      "actual": [
+        [
+          4,
+          194802.2
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Trung bình một đơn đã trả bao nhiêu quý 4 ở miền Nam?",
+      "level": "easy",
+      "metric": "basket",
+      "expected": [
+        [
+          4,
+          187233.33
+        ]
+      ],
+      "actual": [
+        [
+          4,
+          187233.33
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Doanh thu chia theo phương thức cả năm?",
+      "level": "medium",
+      "metric": "payment",
+      "expected": [
+        [
+          "Card",
+          74198000
+        ],
+        [
+          "Cash",
+          74504000
+        ]
+      ],
+      "actual": [
+        [
+          "Card",
+          74198000
+        ],
+        [
+          "Cash",
+          74504000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Doanh thu thanh toán theo hình thức cả năm ở miền Nam?",
+      "level": "medium",
+      "metric": "payment",
+      "expected": [
+        [
+          "Card",
+          21130000
+        ],
+        [
+          "Cash",
+          24458000
+        ]
+      ],
+      "actual": [
+        [
+          "Card",
+          21130000
+        ],
+        [
+          "Cash",
+          24458000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Doanh thu thanh toán theo hình thức quý 1?",
+      "level": "medium",
+      "metric": "payment",
+      "expected": [
+        [
+          "Card",
+          17176000
+        ],
+        [
+          "Cash",
+          19460000
+        ]
+      ],
+      "actual": [
+        [
+          "Card",
+          17176000
+        ],
+        [
+          "Cash",
+          19460000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Doanh thu chia theo phương thức quý 1 ở miền Nam?",
+      "level": "medium",
+      "metric": "payment",
+      "expected": [
+        [
+          "Card",
+          4594000
+        ],
+        [
+          "Cash",
+          7374000
+        ]
+      ],
+      "actual": [
+        [
+          "Card",
+          4594000
+        ],
+        [
+          "Cash",
+          7374000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Doanh thu chia theo phương thức quý 2?",
+      "level": "medium",
+      "metric": "payment",
+      "expected": [
+        [
+          "Card",
+          15808000
+        ],
+        [
+          "Cash",
+          21964000
+        ]
+      ],
+      "actual": [
+        [
+          "Card",
+          15808000
+        ],
+        [
+          "Cash",
+          21964000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Doanh thu thanh toán theo hình thức quý 2 ở miền Nam?",
+      "level": "medium",
+      "metric": "payment",
+      "expected": [
+        [
+          "Card",
+          3490000
+        ],
+        [
+          "Cash",
+          7102000
+        ]
+      ],
+      "actual": [
+        [
+          "Card",
+          3490000
+        ],
+        [
+          "Cash",
+          7102000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Doanh thu thanh toán theo hình thức quý 3?",
+      "level": "medium",
+      "metric": "payment",
+      "expected": [
+        [
+          "Card",
+          21092000
+        ],
+        [
+          "Cash",
+          17748000
+        ]
+      ],
+      "actual": [
+        [
+          "Card",
+          21092000
+        ],
+        [
+          "Cash",
+          17748000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Doanh thu chia theo phương thức quý 3 ở miền Nam?",
+      "level": "medium",
+      "metric": "payment",
+      "expected": [
+        [
+          "Card",
+          6190000
+        ],
+        [
+          "Cash",
+          5604000
+        ]
+      ],
+      "actual": [
+        [
+          "Card",
+          6190000
+        ],
+        [
+          "Cash",
+          5604000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Doanh thu chia theo phương thức quý 4?",
+      "level": "medium",
+      "metric": "payment",
+      "expected": [
+        [
+          "Card",
+          20122000
+        ],
+        [
+          "Cash",
+          15332000
+        ]
+      ],
+      "actual": [
+        [
+          "Card",
+          20122000
+        ],
+        [
+          "Cash",
+          15332000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Doanh thu thanh toán theo hình thức quý 4 ở miền Nam?",
+      "level": "medium",
+      "metric": "payment",
+      "expected": [
+        [
+          "Card",
+          6856000
+        ],
+        [
+          "Cash",
+          4378000
+        ]
+      ],
+      "actual": [
+        [
+          "Card",
+          6856000
+        ],
+        [
+          "Cash",
+          4378000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Doanh thu từng kênh bán cả năm?",
+      "level": "medium",
+      "metric": "channel",
+      "expected": [
+        [
+          "Mobile",
+          48750000
+        ],
+        [
+          "Shop",
+          49986000
+        ],
+        [
+          "Web",
+          49966000
+        ]
+      ],
+      "actual": [
+        [
+          "Mobile",
+          48750000
+        ],
+        [
+          "Shop",
+          49986000
+        ],
+        [
+          "Web",
+          49966000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "So sánh doanh thu theo kênh cả năm ở miền Nam?",
+      "level": "medium",
+      "metric": "channel",
+      "expected": [
+        [
+          "Mobile",
+          16944000
+        ],
+        [
+          "Shop",
+          15122000
+        ],
+        [
+          "Web",
+          13522000
+        ]
+      ],
+      "actual": [
+        [
+          "Mobile",
+          16944000
+        ],
+        [
+          "Shop",
+          15122000
+        ],
+        [
+          "Web",
+          13522000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "So sánh doanh thu theo kênh quý 1?",
+      "level": "medium",
+      "metric": "channel",
+      "expected": [
+        [
+          "Mobile",
+          14222000
+        ],
+        [
+          "Shop",
+          11760000
+        ],
+        [
+          "Web",
+          10654000
+        ]
+      ],
+      "actual": [
+        [
+          "Mobile",
+          14222000
+        ],
+        [
+          "Shop",
+          11760000
+        ],
+        [
+          "Web",
+          10654000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Doanh thu từng kênh bán quý 1 ở miền Nam?",
+      "level": "medium",
+      "metric": "channel",
+      "expected": [
+        [
+          "Mobile",
+          5558000
+        ],
+        [
+          "Shop",
+          3340000
+        ],
+        [
+          "Web",
+          3070000
+        ]
+      ],
+      "actual": [
+        [
+          "Mobile",
+          5558000
+        ],
+        [
+          "Shop",
+          3340000
+        ],
+        [
+          "Web",
+          3070000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Doanh thu từng kênh bán quý 2?",
+      "level": "medium",
+      "metric": "channel",
+      "expected": [
+        [
+          "Mobile",
+          12686000
+        ],
+        [
+          "Shop",
+          13046000
+        ],
+        [
+          "Web",
+          12040000
+        ]
+      ],
+      "actual": [
+        [
+          "Mobile",
+          12686000
+        ],
+        [
+          "Shop",
+          13046000
+        ],
+        [
+          "Web",
+          12040000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "So sánh doanh thu theo kênh quý 2 ở miền Nam?",
+      "level": "medium",
+      "metric": "channel",
+      "expected": [
+        [
+          "Mobile",
+          4474000
+        ],
+        [
+          "Shop",
+          3084000
+        ],
+        [
+          "Web",
+          3034000
+        ]
+      ],
+      "actual": [
+        [
+          "Mobile",
+          4474000
+        ],
+        [
+          "Shop",
+          3084000
+        ],
+        [
+          "Web",
+          3034000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "So sánh doanh thu theo kênh quý 3?",
+      "level": "medium",
+      "metric": "channel",
+      "expected": [
+        [
+          "Mobile",
+          12216000
+        ],
+        [
+          "Shop",
+          13480000
+        ],
+        [
+          "Web",
+          13144000
+        ]
+      ],
+      "actual": [
+        [
+          "Mobile",
+          12216000
+        ],
+        [
+          "Shop",
+          13480000
+        ],
+        [
+          "Web",
+          13144000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Doanh thu từng kênh bán quý 3 ở miền Nam?",
+      "level": "medium",
+      "metric": "channel",
+      "expected": [
+        [
+          "Mobile",
+          3632000
+        ],
+        [
+          "Shop",
+          4846000
+        ],
+        [
+          "Web",
+          3316000
+        ]
+      ],
+      "actual": [
+        [
+          "Mobile",
+          3632000
+        ],
+        [
+          "Shop",
+          4846000
+        ],
+        [
+          "Web",
+          3316000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Doanh thu từng kênh bán quý 4?",
+      "level": "medium",
+      "metric": "channel",
+      "expected": [
+        [
+          "Mobile",
+          9626000
+        ],
+        [
+          "Shop",
+          11700000
+        ],
+        [
+          "Web",
+          14128000
+        ]
+      ],
+      "actual": [
+        [
+          "Mobile",
+          9626000
+        ],
+        [
+          "Shop",
+          11700000
+        ],
+        [
+          "Web",
+          14128000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "So sánh doanh thu theo kênh quý 4 ở miền Nam?",
+      "level": "medium",
+      "metric": "channel",
+      "expected": [
+        [
+          "Mobile",
+          3280000
+        ],
+        [
+          "Shop",
+          3852000
+        ],
+        [
+          "Web",
+          4102000
+        ]
+      ],
+      "actual": [
+        [
+          "Mobile",
+          3280000
+        ],
+        [
+          "Shop",
+          3852000
+        ],
+        [
+          "Web",
+          4102000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Doanh thu cho từng danh mục cả năm?",
+      "level": "medium",
+      "metric": "category",
+      "expected": [
+        [
+          "Home",
+          49286000
+        ],
+        [
+          "Paper",
+          47406000
+        ],
+        [
+          "Textiles",
+          52010000
+        ]
+      ],
+      "actual": [
+        [
+          "Home",
+          49286000
+        ],
+        [
+          "Paper",
+          47406000
+        ],
+        [
+          "Textiles",
+          52010000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Xếp doanh thu theo danh mục cả năm ở miền Nam?",
+      "level": "medium",
+      "metric": "category",
+      "expected": [
+        [
+          "Home",
+          14458000
+        ],
+        [
+          "Paper",
+          15102000
+        ],
+        [
+          "Textiles",
+          16028000
+        ]
+      ],
+      "actual": [
+        [
+          "Home",
+          14458000
+        ],
+        [
+          "Paper",
+          15102000
+        ],
+        [
+          "Textiles",
+          16028000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Xếp doanh thu theo danh mục quý 1?",
+      "level": "medium",
+      "metric": "category",
+      "expected": [
+        [
+          "Home",
+          11334000
+        ],
+        [
+          "Paper",
+          10878000
+        ],
+        [
+          "Textiles",
+          14424000
+        ]
+      ],
+      "actual": [
+        [
+          "Home",
+          11334000
+        ],
+        [
+          "Paper",
+          10878000
+        ],
+        [
+          "Textiles",
+          14424000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Doanh thu cho từng danh mục quý 1 ở miền Nam?",
+      "level": "medium",
+      "metric": "category",
+      "expected": [
+        [
+          "Home",
+          4062000
+        ],
+        [
+          "Paper",
+          3324000
+        ],
+        [
+          "Textiles",
+          4582000
+        ]
+      ],
+      "actual": [
+        [
+          "Home",
+          4062000
+        ],
+        [
+          "Paper",
+          3324000
+        ],
+        [
+          "Textiles",
+          4582000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Doanh thu cho từng danh mục quý 2?",
+      "level": "medium",
+      "metric": "category",
+      "expected": [
+        [
+          "Home",
+          12710000
+        ],
+        [
+          "Paper",
+          12564000
+        ],
+        [
+          "Textiles",
+          12498000
+        ]
+      ],
+      "actual": [
+        [
+          "Home",
+          12710000
+        ],
+        [
+          "Paper",
+          12564000
+        ],
+        [
+          "Textiles",
+          12498000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Xếp doanh thu theo danh mục quý 2 ở miền Nam?",
+      "level": "medium",
+      "metric": "category",
+      "expected": [
+        [
+          "Home",
+          3596000
+        ],
+        [
+          "Paper",
+          3936000
+        ],
+        [
+          "Textiles",
+          3060000
+        ]
+      ],
+      "actual": [
+        [
+          "Home",
+          3596000
+        ],
+        [
+          "Paper",
+          3936000
+        ],
+        [
+          "Textiles",
+          3060000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Xếp doanh thu theo danh mục quý 3?",
+      "level": "medium",
+      "metric": "category",
+      "expected": [
+        [
+          "Home",
+          12618000
+        ],
+        [
+          "Paper",
+          12666000
+        ],
+        [
+          "Textiles",
+          13556000
+        ]
+      ],
+      "actual": [
+        [
+          "Home",
+          12618000
+        ],
+        [
+          "Paper",
+          12666000
+        ],
+        [
+          "Textiles",
+          13556000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Doanh thu cho từng danh mục quý 3 ở miền Nam?",
+      "level": "medium",
+      "metric": "category",
+      "expected": [
+        [
+          "Home",
+          2912000
+        ],
+        [
+          "Paper",
+          4320000
+        ],
+        [
+          "Textiles",
+          4562000
+        ]
+      ],
+      "actual": [
+        [
+          "Home",
+          2912000
+        ],
+        [
+          "Paper",
+          4320000
+        ],
+        [
+          "Textiles",
+          4562000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Doanh thu cho từng danh mục quý 4?",
+      "level": "medium",
+      "metric": "category",
+      "expected": [
+        [
+          "Home",
+          12624000
+        ],
+        [
+          "Paper",
+          11298000
+        ],
+        [
+          "Textiles",
+          11532000
+        ]
+      ],
+      "actual": [
+        [
+          "Home",
+          12624000
+        ],
+        [
+          "Paper",
+          11298000
+        ],
+        [
+          "Textiles",
+          11532000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Xếp doanh thu theo danh mục quý 4 ở miền Nam?",
+      "level": "medium",
+      "metric": "category",
+      "expected": [
+        [
+          "Home",
+          3888000
+        ],
+        [
+          "Paper",
+          3522000
+        ],
+        [
+          "Textiles",
+          3824000
+        ]
+      ],
+      "actual": [
+        [
+          "Home",
+          3888000
+        ],
+        [
+          "Paper",
+          3522000
+        ],
+        [
+          "Textiles",
+          3824000
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Tăng trưởng doanh thu so với quý trước cả năm?",
+      "level": "hard",
+      "metric": "growth",
+      "expected": [
+        [
+          1,
+          null
+        ],
+        [
+          2,
+          3.1
+        ],
+        [
+          3,
+          2.83
+        ],
+        [
+          4,
+          -8.72
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          null
+        ],
+        [
+          2,
+          3.1
+        ],
+        [
+          3,
+          2.83
+        ],
+        [
+          4,
+          -8.72
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Cho biết phần trăm tăng trưởng doanh thu cả năm ở miền Nam?",
+      "level": "hard",
+      "metric": "growth",
+      "expected": [
+        [
+          1,
+          null
+        ],
+        [
+          2,
+          -11.5
+        ],
+        [
+          3,
+          11.35
+        ],
+        [
+          4,
+          -4.75
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          null
+        ],
+        [
+          2,
+          -11.5
+        ],
+        [
+          3,
+          11.35
+        ],
+        [
+          4,
+          -4.75
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Cho biết phần trăm tăng trưởng doanh thu quý 1?",
+      "level": "hard",
+      "metric": "growth",
+      "expected": [
+        [
+          1,
+          null
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          null
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Tăng trưởng doanh thu so với quý trước quý 1 ở miền Nam?",
+      "level": "hard",
+      "metric": "growth",
+      "expected": [
+        [
+          1,
+          null
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          null
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Tăng trưởng doanh thu so với quý trước quý 2?",
+      "level": "hard",
+      "metric": "growth",
+      "expected": [
+        [
+          2,
+          3.1
+        ]
+      ],
+      "actual": [
+        [
+          2,
+          3.1
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Cho biết phần trăm tăng trưởng doanh thu quý 2 ở miền Nam?",
+      "level": "hard",
+      "metric": "growth",
+      "expected": [
+        [
+          2,
+          -11.5
+        ]
+      ],
+      "actual": [
+        [
+          2,
+          -11.5
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Cho biết phần trăm tăng trưởng doanh thu quý 3?",
+      "level": "hard",
+      "metric": "growth",
+      "expected": [
+        [
+          3,
+          2.83
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          2.83
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Tăng trưởng doanh thu so với quý trước quý 3 ở miền Nam?",
+      "level": "hard",
+      "metric": "growth",
+      "expected": [
+        [
+          3,
+          11.35
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          11.35
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Tăng trưởng doanh thu so với quý trước quý 4?",
+      "level": "hard",
+      "metric": "growth",
+      "expected": [
+        [
+          4,
+          -8.72
+        ]
+      ],
+      "actual": [
+        [
+          4,
+          -8.72
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Cho biết phần trăm tăng trưởng doanh thu quý 4 ở miền Nam?",
+      "level": "hard",
+      "metric": "growth",
+      "expected": [
+        [
+          4,
+          -4.75
+        ]
+      ],
+      "actual": [
+        [
+          4,
+          -4.75
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Tỷ lệ khách quay lại theo nhóm mã giảm giá cả năm?",
+      "level": "hard",
+      "metric": "cohort",
+      "expected": [
+        [
+          1,
+          "With coupon",
+          50.0
+        ],
+        [
+          1,
+          "Without coupon",
+          49.21
+        ],
+        [
+          2,
+          "With coupon",
+          91.67
+        ],
+        [
+          2,
+          "Without coupon",
+          93.44
+        ],
+        [
+          3,
+          "With coupon",
+          98.41
+        ],
+        [
+          3,
+          "Without coupon",
+          96.61
+        ],
+        [
+          4,
+          "With coupon",
+          96.92
+        ],
+        [
+          4,
+          "Without coupon",
+          100.0
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "With coupon",
+          50.0
+        ],
+        [
+          1,
+          "Without coupon",
+          49.21
+        ],
+        [
+          2,
+          "With coupon",
+          91.67
+        ],
+        [
+          2,
+          "Without coupon",
+          93.44
+        ],
+        [
+          3,
+          "With coupon",
+          98.41
+        ],
+        [
+          3,
+          "Without coupon",
+          96.61
+        ],
+        [
+          4,
+          "With coupon",
+          96.92
+        ],
+        [
+          4,
+          "Without coupon",
+          100.0
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "So sánh tỷ lệ khách quay lại có và không có mã cả năm ở miền Nam?",
+      "level": "hard",
+      "metric": "cohort",
+      "expected": [
+        [
+          1,
+          "With coupon",
+          47.37
+        ],
+        [
+          1,
+          "Without coupon",
+          47.83
+        ],
+        [
+          2,
+          "With coupon",
+          94.44
+        ],
+        [
+          2,
+          "Without coupon",
+          90.0
+        ],
+        [
+          3,
+          "With coupon",
+          100.0
+        ],
+        [
+          3,
+          "Without coupon",
+          88.89
+        ],
+        [
+          4,
+          "With coupon",
+          96.15
+        ],
+        [
+          4,
+          "Without coupon",
+          100.0
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "With coupon",
+          47.37
+        ],
+        [
+          1,
+          "Without coupon",
+          47.83
+        ],
+        [
+          2,
+          "With coupon",
+          94.44
+        ],
+        [
+          2,
+          "Without coupon",
+          90.0
+        ],
+        [
+          3,
+          "With coupon",
+          100.0
+        ],
+        [
+          3,
+          "Without coupon",
+          88.89
+        ],
+        [
+          4,
+          "With coupon",
+          96.15
+        ],
+        [
+          4,
+          "Without coupon",
+          100.0
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "So sánh tỷ lệ khách quay lại có và không có mã quý 1?",
+      "level": "hard",
+      "metric": "cohort",
+      "expected": [
+        [
+          1,
+          "With coupon",
+          50.0
+        ],
+        [
+          1,
+          "Without coupon",
+          49.21
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "With coupon",
+          50.0
+        ],
+        [
+          1,
+          "Without coupon",
+          49.21
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Tỷ lệ khách quay lại theo nhóm mã giảm giá quý 1 ở miền Nam?",
+      "level": "hard",
+      "metric": "cohort",
+      "expected": [
+        [
+          1,
+          "With coupon",
+          47.37
+        ],
+        [
+          1,
+          "Without coupon",
+          47.83
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "With coupon",
+          47.37
+        ],
+        [
+          1,
+          "Without coupon",
+          47.83
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Tỷ lệ khách quay lại theo nhóm mã giảm giá quý 2?",
+      "level": "hard",
+      "metric": "cohort",
+      "expected": [
+        [
+          2,
+          "With coupon",
+          91.67
+        ],
+        [
+          2,
+          "Without coupon",
+          93.44
+        ]
+      ],
+      "actual": [
+        [
+          2,
+          "With coupon",
+          91.67
+        ],
+        [
+          2,
+          "Without coupon",
+          93.44
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "So sánh tỷ lệ khách quay lại có và không có mã quý 2 ở miền Nam?",
+      "level": "hard",
+      "metric": "cohort",
+      "expected": [
+        [
+          2,
+          "With coupon",
+          94.44
+        ],
+        [
+          2,
+          "Without coupon",
+          90.0
+        ]
+      ],
+      "actual": [
+        [
+          2,
+          "With coupon",
+          94.44
+        ],
+        [
+          2,
+          "Without coupon",
+          90.0
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "So sánh tỷ lệ khách quay lại có và không có mã quý 3?",
+      "level": "hard",
+      "metric": "cohort",
+      "expected": [
+        [
+          3,
+          "With coupon",
+          98.41
+        ],
+        [
+          3,
+          "Without coupon",
+          96.61
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          "With coupon",
+          98.41
+        ],
+        [
+          3,
+          "Without coupon",
+          96.61
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Tỷ lệ khách quay lại theo nhóm mã giảm giá quý 3 ở miền Nam?",
+      "level": "hard",
+      "metric": "cohort",
+      "expected": [
+        [
+          3,
+          "With coupon",
+          100.0
+        ],
+        [
+          3,
+          "Without coupon",
+          88.89
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          "With coupon",
+          100.0
+        ],
+        [
+          3,
+          "Without coupon",
+          88.89
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Tỷ lệ khách quay lại theo nhóm mã giảm giá quý 4?",
+      "level": "hard",
+      "metric": "cohort",
+      "expected": [
+        [
+          4,
+          "With coupon",
+          96.92
+        ],
+        [
+          4,
+          "Without coupon",
+          100.0
+        ]
+      ],
+      "actual": [
+        [
+          4,
+          "With coupon",
+          96.92
+        ],
+        [
+          4,
+          "Without coupon",
+          100.0
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "So sánh tỷ lệ khách quay lại có và không có mã quý 4 ở miền Nam?",
+      "level": "hard",
+      "metric": "cohort",
+      "expected": [
+        [
+          4,
+          "With coupon",
+          96.15
+        ],
+        [
+          4,
+          "Without coupon",
+          100.0
+        ]
+      ],
+      "actual": [
+        [
+          4,
+          "With coupon",
+          96.15
+        ],
+        [
+          4,
+          "Without coupon",
+          100.0
+        ]
+      ],
+      "correct": true
+    }
+  ]
+}
