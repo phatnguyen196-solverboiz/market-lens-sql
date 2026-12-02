@@ -1,0 +1,93 @@
+{
+  "model": "qwen2.5-coder:1.5b",
+  "digest": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+  "cases": [
+    {
+      "question": "Số đơn đã thanh toán quý 2 ở miền Nam?",
+      "expected": [
+        [
+          2,
+          54
+        ]
+      ],
+      "sql": "SELECT T1.quarter AS quarter, COUNT(T2.id) AS paid_orders FROM orders AS T1 INNER JOIN customers AS T2 ON T1.customer_id = T2.id WHERE T1.status = 'paid' AND (T1.quarter = :q OR :q = 0) AND T2.region_id = (SELECT id FROM regions WHERE name = :r OR :r = '') GROUP BY T1.quarter ORDER BY T1.quarter",
+      "attempts": [
+        "SELECT T1.quarter AS quarter, COUNT(T2.id) AS paid_orders FROM orders AS T1 INNER JOIN customers AS T2 ON T1.customer_id = T2.id WHERE T1.status = 'paid' AND (T1.quarter = :q OR :q = 0) AND T2.region_id = (SELECT id FROM regions WHERE name = :r OR :r = '') GROUP BY T1.quarter ORDER BY T1.quarter"
+      ],
+      "actual": [
+        [
+          2,
+          54
+        ]
+      ],
+      "correct": true,
+      "seconds": 13.35
+    },
+    {
+      "question": "Doanh thu từng kênh bán quý 1?",
+      "expected": [
+        [
+          "Mobile",
+          14222000
+        ],
+        [
+          "Shop",
+          11760000
+        ],
+        [
+          "Web",
+          10654000
+        ]
+      ],
+      "error": "no such column: T2.name",
+      "correct": false,
+      "seconds": 20.38
+    },
+    {
+      "question": "Tăng trưởng doanh thu theo quý?",
+      "expected": [
+        [
+          1,
+          null
+        ],
+        [
+          2,
+          3.1
+        ],
+        [
+          3,
+          2.83
+        ],
+        [
+          4,
+          -8.72
+        ]
+      ],
+      "sql": "SELECT T1.quarter AS 'Quý', SUM(T2.amount) AS 'Doanh thu' FROM orders AS T1 INNER JOIN payments AS T2 ON T1.id = T2.order_id WHERE T1.status = 'paid' GROUP BY T1.quarter ORDER BY T1.quarter",
+      "attempts": [
+        "SELECT T1.quarter AS 'Quý', SUM(T2.amount) AS 'Doanh thu' FROM orders AS T1 INNER JOIN payments AS T2 ON T1.id = T2.order_id WHERE T1.status = 'paid' GROUP BY T1.quarter ORDER BY T1.quarter"
+      ],
+      "actual": [
+        [
+          1,
+          36636000
+        ],
+        [
+          2,
+          37772000
+        ],
+        [
+          3,
+          38840000
+        ],
+        [
+          4,
+          35454000
+        ]
+      ],
+      "correct": false,
+      "seconds": 38.81
+    }
+  ],
+  "exact": 1
+}
